@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "balance_status": "prototype",
+  "source": "마을이_자라는_시간_생산_및_경제_시스템_설계서_v0.1.md 3.1, 7.2, 8.1",
+  "starting_gold": 1000,
+  "offline": {
+    "max_elapsed_sec": 43200
+  },
+  "autosave_interval_sec": 30,
+  "level_effects": [
+    { "level": 1, "time_multiplier": 1.0, "storage_multiplier": 1.0 },
+    { "level": 2, "time_multiplier": 0.8, "storage_multiplier": 1.5 },
+    { "level": 3, "time_multiplier": 0.65, "storage_multiplier": 2.0 }
+  ],
+  "upgrade_cost_multipliers": [1.0, 2.0],
+  "village_level": {
+    "current_default": 1,
+    "status": "undecided",
+    "notes_ko": "마을 레벨 조건은 village_levels.json 확정 전까지 1로 고정한다."
+  }
+}

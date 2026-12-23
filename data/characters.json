@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "data_version": "0.1.0",
+  "default_character_id": "protagonist",
+  "character_selection": {
+    "enabled": false,
+    "available_character_ids": [
+      "protagonist"
+    ]
+  },
+  "name_rules": {
+    "required": true,
+    "default_value": "",
+    "min_length": 1,
+    "max_length": 12,
+    "length_unit": "unicode_code_points",
+    "trim_outer_whitespace": true,
+    "allow_internal_space": true,
+    "allow_consecutive_spaces": false,
+    "allow_unicode_letters": true,
+    "allow_combining_marks": true,
+    "allow_digits": true,
+    "allow_emoji": false,
+    "allow_control_characters": false,
+    "allowed_pattern": "\\A[\\p{L}\\p{N}][\\p{L}\\p{M}\\p{N}]*(?: [\\p{L}\\p{N}][\\p{L}\\p{M}\\p{N}]*)*\\z",
+    "unique_name_required": false,
+    "rename_policy": "undecided",
+    "prompt_ko": "주인공의 이름을 입력해 주세요.",
+    "placeholder_ko": "이름 (1~12자)",
+    "error_messages_ko": {
+      "required": "이름을 입력해 주세요.",
+      "too_short": "이름은 1자 이상 입력해 주세요.",
+      "too_long": "이름은 12자 이내로 입력해 주세요.",
+      "invalid_characters": "이름에는 문자, 숫자와 한 칸의 공백만 사용할 수 있어요."
+    },
+    "save_field": "player.name",
+    "status": "proposed"
+  },
+  "characters": [
+    {
+      "id": "protagonist",
+      "role": "player",
+      "display_name_ko": "주인공",
+      "name_source": "user_input",
+      "species": {
+        "id": "cat",
+        "name_ko": "고양이",
+        "anthropomorphic": true,
+        "bipedal": true
+      },
+      "appearance": {
+        "id": "cat_cream_olive_01",
+        "concept_number": 1,
+        "gender_expression": "neutral",
+        "body_style": "chibi",
+        "head_to_body_proportion": 2.5,
+        "fur": {
+          "base_color": "cream",
+          "pattern": "tabby",
+          "marking_color": "light_beige"
+        },
+        "clothing": {
+          "apron_color": "olive_green",
+          "style": "bakery_workwear"
+        },
+        "defining_features_ko": [
+          "크림색 털과 은은한 태비 무늬",
+          "둥근 얼굴과 삼각형 귀",
+          "꼬리",
+          "올리브색 앞치마"
+        ],
+        "art_style": "warm_pixel_art",
+        "view": "top_down_quarter"
+      },
+      "occupation": {
+        "id": "bakery_owner",
+        "name_ko": "빵집 주인",
+        "responsibilities_ko": [
+          "빵집 운영",
+          "마을 성장 및 시설 관리"
+        ],
+        "workplace_building_id": "bakery"
+      },
+      "initial_location": {
+        "zone_id": "village",
+        "building_id": "bakery",
+        "spawn_tile": null
+      },
+      "movement": {
+        "control_mode": null,
+        "allowed_directions": [
+          "down",
+          "left",
+          "right",
+          "up"
+        ],
+        "initial_direction": "down",
+        "uses_navigation": null
+      },
+      "sprites": {
+        "frame_width_px": 32,
+        "frame_height_px": 32,
+        "idle": {
+          "path": "res://assets/characters/protagonist.png",
+          "asset_status": "saved_not_engine_verified",
+          "sheet_width_px": 64,
+          "sheet_height_px": 64,
+          "columns": 2,
+          "rows": 2,
+          "frames_per_direction": 1,
+          "direction_cells": { "down": [0, 0], "right": [1, 0], "up": [0, 1], "left": [1, 1] },
+          "mapping_status": "requires_visual_check"
+        },
+        "walk": {
+          "path": "res://assets/characters/protagonist_walk.png",
+          "asset_status": "planned",
+          "frames_per_direction": null
+        },
+        "work": {
+          "path": "res://assets/characters/protagonist_work.png",
+          "asset_status": "planned",
+          "frames_per_direction": null
+        }
+      },
+      "portrait": {
+        "path": "res://assets/characters/protagonist_portrait.png",
+        "source_filename": "올리브 앞치마의 크림 태비 고양이(1).png",
+        "asset_status": "source_saved_requires_import"
+      },
+      "appearance_selection_enabled": false
+    }
+  ],
+  "save_defaults": {
+    "player": {
+      "character_id": "protagonist",
+      "name": ""
+    }
+  },
+  "validation_notes": {
+    "name_validation_order": [
+      "trim_outer_whitespace",
+      "check_required",
+      "check_length",
+      "check_allowed_pattern"
+    ],
+    "name_rules_ko": "문자·결합 문자·숫자 및 단일 내부 공백 허용. 길이 검증은 앞뒤 공백 제거 후 유니코드 코드 포인트 기준으로 수행한다. 제어문자·줄바꿈·이모지·특수기호 제외. 동일 이름 허용.",
+    "display_name_usage_ko": "게임 내 대화와 UI에는 저장된 player.name을 일반 텍스트로 표시한다. display_name_ko는 개발용 기본 설명이다.",
+    "pending_ko": [
+      "이름 길이 및 허용 문자 정책은 초기 제안",
+      "직접 조작 또는 자동 생활 방식 미정",
+      "4방향 시트의 실제 셀 배열 검수 필요",
+      "걷기·작업 모션은 제작 및 적용 확인 필요",
+      "초상화는 기존 원본을 제안 경로로 정리 후 사용"
+    ]
+  }
+}

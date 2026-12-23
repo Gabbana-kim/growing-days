@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "status": "proposed",
+  "source": "마을이_자라는_시간_마을_및_생산_구역_설계서_v0.1.md 2~4, 초기 마을 배경(map_village_stage1.png) 기준으로 재배치",
+  "tile_size_px": 32,
+  "zones": [
+    {
+      "zone_id": "village", "name_ko": "마을", "width_tiles": 52, "height_tiles": 29,
+      "scene_path": "res://scenes/world/village/village.tscn", "initial_camera_tile": [26, 13],
+      "background": { "path": "res://assets/map/map_village_stage1.png", "scale": 1.0 }
+    },
+    {
+      "zone_id": "production", "name_ko": "새 터", "width_tiles": 32, "height_tiles": 32,
+      "scene_path": "res://scenes/world/production/production.tscn", "initial_camera_tile": [15, 14]
+    }
+  ],
+  "terrain_notes_ko": "rect = [x, y, w, h] 타일 단위. background가 있는 구역은 길·물이 그림에 그려져 있으므로 roads는 화면에 그리지 않고 배치 검사·이동 경로용으로만 쓴다(그림 속 길 위치와 맞춤). background가 없는 구역은 road_style(stone/dirt)로 코드가 길을 그린다. '새 터'는 초기 마을 지도에 자리가 없는 후반 시설 4곳의 임시 구역이며, 지도 확장(stage2) 때 마을로 옮긴다.",
+  "terrain": {
+    "village": {
+      "road_style": "dirt",
+      "roads": [
+        [6, 10, 13, 2], [6, 10, 1, 7], [19, 8, 1, 5], [19, 13, 16, 3],
+        [35, 6, 2, 11], [35, 9, 15, 1], [50, 9, 1, 8],
+        [0, 16, 33, 2], [33, 16, 18, 1],
+        [18, 16, 2, 9], [31, 16, 2, 9], [7, 24, 42, 1]
+      ],
+      "water": []
+    },
+    "production": {
+      "road_style": "dirt",
+      "roads": [[15, 0, 2, 32], [1, 15, 30, 2], [7, 14, 1, 1], [16, 6, 12, 1], [6, 24, 21, 1]],
+      "water": []
+    }
+  },
+  "plots": [
+    { "plot_id": "v_bakery", "zone_id": "village", "allowed_building_id": "bakery", "tile_origin": [20, 7], "footprint_tiles": [7, 6], "interaction_tiles": [[23, 13]] },
+    { "plot_id": "v_house_a", "zone_id": "village", "allowed_building_id": "house", "tile_origin": [28, 7], "footprint_tiles": [6, 6], "interaction_tiles": [[30, 13]] },
+    { "plot_id": "p_wheat", "zone_id": "village", "allowed_building_id": "wheat_farm", "tile_origin": [7, 4], "footprint_tiles": [12, 6], "interaction_tiles": [[12, 10]] },
+    { "plot_id": "p_mill", "zone_id": "village", "allowed_building_id": "flour_mill", "tile_origin": [7, 12], "footprint_tiles": [10, 4], "interaction_tiles": [[11, 16]] },
+    { "plot_id": "p_warehouse", "zone_id": "village", "allowed_building_id": "warehouse", "tile_origin": [7, 18], "footprint_tiles": [11, 6], "interaction_tiles": [[12, 17]] },
+    { "plot_id": "p_roastery", "zone_id": "village", "allowed_building_id": "coffee_roastery", "tile_origin": [20, 18], "footprint_tiles": [11, 6], "interaction_tiles": [[25, 17]] },
+    { "plot_id": "p_coffee_farm", "zone_id": "village", "allowed_building_id": "coffee_farm", "tile_origin": [33, 17], "footprint_tiles": [14, 7], "interaction_tiles": [[39, 16]] },
+    { "plot_id": "p_ranch", "zone_id": "village", "allowed_building_id": "ranch", "tile_origin": [37, 10], "footprint_tiles": [12, 5], "interaction_tiles": [[36, 12]] },
+    { "plot_id": "v_cafe", "zone_id": "village", "allowed_building_id": "cafe", "tile_origin": [37, 4], "footprint_tiles": [9, 4], "interaction_tiles": [[40, 9]] },
+    { "plot_id": "v_flower_shop", "zone_id": "production", "allowed_building_id": "flower_shop", "tile_origin": [3, 9], "footprint_tiles": [5, 4], "interaction_tiles": [[5, 14]] },
+    { "plot_id": "v_general_store", "zone_id": "production", "allowed_building_id": "general_store", "tile_origin": [20, 17], "footprint_tiles": [6, 4], "interaction_tiles": [[23, 16]] },
+    { "plot_id": "v_house_b", "zone_id": "production", "allowed_building_id": "house", "tile_origin": [20, 7], "footprint_tiles": [4, 4], "interaction_tiles": [[21, 6]] },
+    { "plot_id": "p_flower_farm", "zone_id": "production", "allowed_building_id": "flower_farm", "tile_origin": [3, 25], "footprint_tiles": [9, 5], "interaction_tiles": [[7, 24]] }
+  ]
+}

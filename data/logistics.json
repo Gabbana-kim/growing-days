@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "balance_status": "prototype",
+  "policy": {
+    "mode": "instant",
+    "notes_ko": [
+      "초기에는 이동 시간 없이 논리적으로 즉시 이전한다.",
+      "이전량 = min(출발 시설 출력 재고, 도착 시설 입력 여유, 목표 비축량 - 현재 입력 재고)",
+      "target_stock은 Lv1 기준이며 도착 시설의 저장 용량 배율을 곱한다.",
+      "routes 배열 순서가 우선순위다."
+    ]
+  },
+  "routes": [
+    { "route_id": "wheat_to_mill", "item_id": "wheat", "source_building_id": "wheat_farm", "target_building_id": "flour_mill", "target_stock": 30 },
+    { "route_id": "flour_to_bakery", "item_id": "flour", "source_building_id": "flour_mill", "target_building_id": "bakery", "target_stock": 30 },
+    { "route_id": "cherry_to_roastery", "item_id": "coffee_cherry", "source_building_id": "coffee_farm", "target_building_id": "coffee_roastery", "target_stock": 30 },
+    { "route_id": "beans_to_cafe", "item_id": "coffee_beans", "source_building_id": "coffee_roastery", "target_building_id": "cafe", "target_stock": 40 },
+    { "route_id": "milk_to_cafe", "item_id": "milk", "source_building_id": "ranch", "target_building_id": "cafe", "target_stock": 20 },
+    { "route_id": "tulip_to_flower_shop", "item_id": "tulip", "source_building_id": "flower_farm", "target_building_id": "flower_shop", "target_stock": 30 },
+    { "route_id": "rose_to_flower_shop", "item_id": "rose", "source_building_id": "flower_farm", "target_building_id": "flower_shop", "target_stock": 30 }
+  ]
+}

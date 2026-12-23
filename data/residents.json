@@ -1,0 +1,890 @@
+{
+  "schema_version": 1,
+  "data_version": "0.1.0",
+  "default_species_style": {
+    "anthropomorphic": true,
+    "bipedal": true,
+    "wears_clothes": true,
+    "view": "top_down_quarter",
+    "frame_width_px": 32,
+    "frame_height_px": 32
+  },
+  "initial_resident_ids": [
+    "npc_baker"
+  ],
+  "confirmed_resident_ids": [
+    "npc_farmer",
+    "npc_miller",
+    "npc_baker"
+  ],
+  "residents": [
+    {
+      "id": "npc_farmer",
+      "role": "npc",
+      "resident_type": "worker",
+      "name": {
+        "ko": "황보리",
+        "en": "Bori",
+        "name_source": "fixed"
+      },
+      "species": {
+        "id": "ox",
+        "name_ko": "황소",
+        "anthropomorphic": true,
+        "bipedal": true
+      },
+      "occupation": {
+        "id": "farmer",
+        "name_ko": "농부",
+        "responsibilities_ko": [
+          "밀 재배 및 수확",
+          "밀밭 생산 자동화 안내",
+          "제분소 밀 공급 안내",
+          "농장 업그레이드 안내"
+        ],
+        "workplace_building_id": "wheat_farm"
+      },
+      "appearance": {
+        "gender_expression": null,
+        "fur": {
+          "base_color": "yellow_brown",
+          "muzzle_color": "cream"
+        },
+        "body_shape_ko": "통통하고 듬직함",
+        "clothing_ko": [
+          "밀짚모자",
+          "아이보리 셔츠",
+          "청색 멜빵 작업복"
+        ],
+        "defining_features_ko": [
+          "작은 뿔",
+          "둥근 코",
+          "푸근한 미소"
+        ],
+        "signature_color": "blue",
+        "body_style": "chibi",
+        "head_to_body_proportion": 2.5,
+        "art_style": "warm_pixel_art",
+        "view": "top_down_quarter"
+      },
+      "personality_ko": [
+        "성실함",
+        "느긋함",
+        "따뜻함"
+      ],
+      "hobbies_ko": [
+        "작물 돌보기",
+        "햇볕 쬐기"
+      ],
+      "background_ko": "오랫동안 마을 농장을 지켜온 농부. 마을이 쇠퇴한 뒤에도 밀밭을 돌보며 다시 활기를 되찾을 날을 기다렸다.",
+      "relationships": [
+        {
+          "resident_id": "npc_miller",
+          "type": "old_friend"
+        }
+      ],
+      "initial_location": {
+        "zone_id": "production",
+        "building_id": "wheat_farm",
+        "spawn_tile": null
+      },
+      "availability": {
+        "development_stage": "A",
+        "configuration_status": "confirmed",
+        "enabled": true,
+        "initially_present": false,
+        "spawn_condition": {
+          "type": "building_operational",
+          "building_id": "wheat_farm"
+        },
+        "count_toward_population": true
+      },
+      "behavior": {
+        "control_mode": "ai",
+        "allowed_directions": [
+          "down",
+          "left",
+          "right",
+          "up"
+        ],
+        "initial_direction": "down",
+        "uses_navigation": true,
+        "visual_only_production_animation": true,
+        "work_actions": [
+          "sow",
+          "harvest"
+        ],
+        "tutorial_role": true
+      },
+      "sprites": {
+        "frame_width_px": 32,
+        "frame_height_px": 32,
+        "idle": {
+          "path": "res://assets/characters/npc_farmer.png",
+          "asset_status": "saved_not_engine_verified",
+          "sheet_width_px": null,
+          "sheet_height_px": null,
+          "columns": null,
+          "rows": null,
+          "frames_per_direction": null,
+          "direction_cells": { "down": [0, 0], "right": [1, 0], "up": [0, 1], "left": [1, 1] },
+          "mapping_status": "requires_visual_check"
+        },
+        "walk": {
+          "path": "res://assets/characters/npc_farmer_walk.png",
+          "asset_status": "planned",
+          "frames_per_direction": null
+        },
+        "work": [
+          {
+            "action": "sow",
+            "path": "res://assets/characters/npc_farmer_work_sow.png",
+            "asset_status": "planned",
+            "frames_per_direction": null
+          },
+          {
+            "action": "harvest",
+            "path": "res://assets/characters/npc_farmer_work_harvest.png",
+            "asset_status": "planned",
+            "frames_per_direction": null
+          }
+        ]
+      },
+      "portrait": {
+        "path": "res://assets/characters/npc_farmer_portrait.png",
+        "asset_status": "planned"
+      },
+      "dialogue": {
+        "dialogue_group_id": "dialogue_npc_farmer",
+        "sample_lines_ko": [
+          "서두르지 않아도 괜찮아. 밀은 제때 자라니까.",
+          "오늘은 햇살이 좋아서 밀이 잘 자라겠구먼.",
+          "좋은 빵은 좋은 밀에서 시작되는 법이지."
+        ]
+      }
+    },
+    {
+      "id": "npc_miller",
+      "role": "npc",
+      "resident_type": "worker",
+      "name": {
+        "ko": "곰두리",
+        "en": "Duri",
+        "name_source": "fixed"
+      },
+      "species": {
+        "id": "brown_bear",
+        "name_ko": "갈색 곰",
+        "anthropomorphic": true,
+        "bipedal": true
+      },
+      "occupation": {
+        "id": "miller",
+        "name_ko": "제분소 직원",
+        "responsibilities_ko": [
+          "밀을 밀가루로 가공",
+          "제분소 생산 자동화 안내",
+          "빵집 밀가루 공급 안내",
+          "제분소 업그레이드 안내"
+        ],
+        "workplace_building_id": "flour_mill"
+      },
+      "appearance": {
+        "gender_expression": null,
+        "fur": {
+          "base_color": "chestnut_brown",
+          "muzzle_color": "light_beige"
+        },
+        "body_shape_ko": "둥글고 통통함",
+        "clothing_ko": [
+          "베이지색 셔츠",
+          "짙은 갈색 앞치마"
+        ],
+        "defining_features_ko": [
+          "둥근 귀",
+          "굵은 눈썹",
+          "밀가루가 묻은 앞치마"
+        ],
+        "signature_color": "brown",
+        "body_style": "chibi",
+        "head_to_body_proportion": 2.5,
+        "art_style": "warm_pixel_art",
+        "view": "top_down_quarter"
+      },
+      "personality_ko": [
+        "순박함",
+        "듬직함",
+        "책임감"
+      ],
+      "hobbies_ko": [
+        "물레방아 관리",
+        "장비 수리"
+      ],
+      "background_ko": "황보리의 오랜 친구. 마을의 오래된 물레방아 제분소를 관리하며 주인공의 빵집이 문을 열자 제분소를 다시 운영한다.",
+      "relationships": [
+        {
+          "resident_id": "npc_farmer",
+          "type": "old_friend"
+        }
+      ],
+      "initial_location": {
+        "zone_id": "production",
+        "building_id": "flour_mill",
+        "spawn_tile": null
+      },
+      "availability": {
+        "development_stage": "A",
+        "configuration_status": "confirmed",
+        "enabled": true,
+        "initially_present": false,
+        "spawn_condition": {
+          "type": "building_operational",
+          "building_id": "flour_mill"
+        },
+        "count_toward_population": true
+      },
+      "behavior": {
+        "control_mode": "ai",
+        "allowed_directions": [
+          "down",
+          "left",
+          "right",
+          "up"
+        ],
+        "initial_direction": "down",
+        "uses_navigation": true,
+        "visual_only_production_animation": true,
+        "work_actions": [
+          "carry_wheat",
+          "mill"
+        ],
+        "tutorial_role": true
+      },
+      "sprites": {
+        "frame_width_px": 32,
+        "frame_height_px": 32,
+        "idle": {
+          "path": "res://assets/characters/npc_miller.png",
+          "asset_status": "saved_not_engine_verified",
+          "sheet_width_px": null,
+          "sheet_height_px": null,
+          "columns": null,
+          "rows": null,
+          "frames_per_direction": null,
+          "direction_cells": { "down": [0, 0], "right": [1, 0], "up": [0, 1], "left": [1, 1] },
+          "mapping_status": "requires_visual_check"
+        },
+        "walk": {
+          "path": "res://assets/characters/npc_miller_walk.png",
+          "asset_status": "planned",
+          "frames_per_direction": null
+        },
+        "work": [
+          {
+            "action": "carry_wheat",
+            "path": "res://assets/characters/npc_miller_work_carry.png",
+            "asset_status": "planned",
+            "frames_per_direction": null
+          },
+          {
+            "action": "mill",
+            "path": "res://assets/characters/npc_miller_work_mill.png",
+            "asset_status": "planned",
+            "frames_per_direction": null
+          }
+        ]
+      },
+      "portrait": {
+        "path": "res://assets/characters/npc_miller_portrait.png",
+        "asset_status": "planned"
+      },
+      "dialogue": {
+        "dialogue_group_id": "dialogue_npc_miller",
+        "sample_lines_ko": [
+          "보리가 보내준 밀이군. 좋은 밀가루로 만들어 줄게.",
+          "물레방아 소리를 듣고 있으면 마음이 편해져.",
+          "걱정하지 마. 빵집에 필요한 밀가루는 내가 책임질게."
+        ]
+      }
+    },
+    {
+      "id": "npc_baker",
+      "role": "npc",
+      "resident_type": "worker",
+      "name": {
+        "ko": "토담",
+        "en": "Todam",
+        "name_source": "fixed"
+      },
+      "species": {
+        "id": "rabbit",
+        "name_ko": "크림빛 흰색 토끼",
+        "anthropomorphic": true,
+        "bipedal": true
+      },
+      "occupation": {
+        "id": "baker",
+        "name_ko": "빵집 직원",
+        "responsibilities_ko": [
+          "반죽 및 빵 굽기",
+          "빵 진열 및 판매",
+          "빵집 자동 생산 안내",
+          "초기 빵집 운영 튜토리얼"
+        ],
+        "workplace_building_id": "bakery"
+      },
+      "appearance": {
+        "gender_expression": "neutral",
+        "fur": {
+          "base_color": "cream_white"
+        },
+        "body_shape_ko": "귀엽고 아담함",
+        "clothing_ko": [
+          "아이보리 셔츠",
+          "연분홍색 앞치마",
+          "작은 제빵 모자"
+        ],
+        "defining_features_ko": [
+          "긴 귀",
+          "분홍빛 볼",
+          "밝은 미소"
+        ],
+        "signature_color": "light_pink",
+        "body_style": "chibi",
+        "head_to_body_proportion": 2.5,
+        "art_style": "warm_pixel_art",
+        "view": "top_down_quarter"
+      },
+      "personality_ko": [
+        "밝음",
+        "부지런함",
+        "호기심"
+      ],
+      "hobbies_ko": [
+        "새로운 빵 레시피 만들기"
+      ],
+      "background_ko": "마을에서 자란 토끼. 주인공이 오래된 빵집을 다시 열자 함께 일하며 빵집 운영과 자동 생산을 안내한다.",
+      "relationships": [],
+      "initial_location": {
+        "zone_id": "village",
+        "building_id": "bakery",
+        "spawn_tile": null
+      },
+      "availability": {
+        "development_stage": "A",
+        "configuration_status": "confirmed",
+        "enabled": true,
+        "initially_present": true,
+        "spawn_condition": {
+          "type": "building_operational",
+          "building_id": "bakery"
+        },
+        "count_toward_population": true
+      },
+      "behavior": {
+        "control_mode": "ai",
+        "allowed_directions": [
+          "down",
+          "left",
+          "right",
+          "up"
+        ],
+        "initial_direction": "down",
+        "uses_navigation": true,
+        "visual_only_production_animation": true,
+        "work_actions": [
+          "knead",
+          "display_bread"
+        ],
+        "tutorial_role": true
+      },
+      "sprites": {
+        "frame_width_px": 32,
+        "frame_height_px": 32,
+        "idle": {
+          "path": "res://assets/characters/npc_baker.png",
+          "asset_status": "saved_not_engine_verified",
+          "sheet_width_px": null,
+          "sheet_height_px": null,
+          "columns": null,
+          "rows": null,
+          "frames_per_direction": null,
+          "direction_cells": { "down": [0, 0], "right": [1, 0], "up": [0, 1], "left": [1, 1] },
+          "mapping_status": "requires_visual_check"
+        },
+        "walk": {
+          "path": "res://assets/characters/npc_baker_walk.png",
+          "asset_status": "planned",
+          "frames_per_direction": null
+        },
+        "work": [
+          {
+            "action": "knead",
+            "path": "res://assets/characters/npc_baker_work_knead.png",
+            "asset_status": "planned",
+            "frames_per_direction": null
+          },
+          {
+            "action": "display_bread",
+            "path": "res://assets/characters/npc_baker_work_display.png",
+            "asset_status": "planned",
+            "frames_per_direction": null
+          }
+        ]
+      },
+      "portrait": {
+        "path": "res://assets/characters/npc_baker_portrait.png",
+        "asset_status": "planned"
+      },
+      "dialogue": {
+        "dialogue_group_id": "dialogue_npc_baker",
+        "sample_lines_ko": [
+          "오늘도 따끈따끈한 빵을 만들어 볼까요?",
+          "갓 구운 빵 냄새는 언제 맡아도 행복해요!",
+          "보리 아저씨가 가져다준 밀이라면 맛있는 빵을 만들 수 있겠어요."
+        ]
+      },
+      "favorites": {
+        "food_ko": "당근빵"
+      }
+    },
+    {
+      "id": "npc_barista",
+      "role": "npc",
+      "resident_type": "worker",
+      "name": {
+        "ko": null,
+        "en": null,
+        "name_source": "undecided"
+      },
+      "species": {
+        "id": "fox",
+        "name_ko": "여우",
+        "anthropomorphic": true,
+        "bipedal": true
+      },
+      "occupation": {
+        "id": "barista",
+        "name_ko": "카페 직원",
+        "responsibilities_ko": [
+          "음료 제조 및 판매"
+        ],
+        "workplace_building_id": "cafe"
+      },
+      "appearance": null,
+      "personality_ko": [],
+      "hobbies_ko": [],
+      "background_ko": null,
+      "relationships": [],
+      "initial_location": {
+        "zone_id": "village",
+        "building_id": "cafe",
+        "spawn_tile": null
+      },
+      "availability": {
+        "development_stage": "B",
+        "configuration_status": "proposed",
+        "enabled": false,
+        "initially_present": false,
+        "spawn_condition": {
+          "type": "building_operational",
+          "building_id": "cafe"
+        },
+        "count_toward_population": true
+      },
+      "behavior": {
+        "control_mode": "ai",
+        "allowed_directions": [
+          "down",
+          "left",
+          "right",
+          "up"
+        ],
+        "initial_direction": "down",
+        "uses_navigation": true,
+        "visual_only_production_animation": true,
+        "work_actions": [],
+        "tutorial_role": false
+      },
+      "sprites": {
+        "frame_width_px": 32,
+        "frame_height_px": 32,
+        "idle": {
+          "path": "res://assets/characters/npc_barista.png",
+          "asset_status": "planned",
+          "sheet_width_px": null,
+          "sheet_height_px": null,
+          "columns": null,
+          "rows": null,
+          "frames_per_direction": null,
+          "direction_cells": { "down": [0, 0], "right": [1, 0], "up": [0, 1], "left": [1, 1] },
+          "mapping_status": "requires_visual_check"
+        },
+        "walk": {
+          "path": "res://assets/characters/npc_barista_walk.png",
+          "asset_status": "planned",
+          "frames_per_direction": null
+        },
+        "work": []
+      },
+      "portrait": {
+        "path": "res://assets/characters/npc_barista_portrait.png",
+        "asset_status": "planned"
+      },
+      "dialogue": {
+        "dialogue_group_id": "dialogue_npc_barista",
+        "sample_lines_ko": []
+      }
+    },
+    {
+      "id": "npc_rancher",
+      "role": "npc",
+      "resident_type": "worker",
+      "name": {
+        "ko": null,
+        "en": null,
+        "name_source": "undecided"
+      },
+      "species": {
+        "id": "dog",
+        "name_ko": "강아지",
+        "anthropomorphic": true,
+        "bipedal": true
+      },
+      "occupation": {
+        "id": "rancher",
+        "name_ko": "목장 관리자",
+        "responsibilities_ko": [
+          "목장 운영"
+        ],
+        "workplace_building_id": "ranch"
+      },
+      "appearance": null,
+      "personality_ko": [],
+      "hobbies_ko": [],
+      "background_ko": null,
+      "relationships": [],
+      "initial_location": {
+        "zone_id": "production",
+        "building_id": "ranch",
+        "spawn_tile": null
+      },
+      "availability": {
+        "development_stage": "B",
+        "configuration_status": "proposed",
+        "enabled": false,
+        "initially_present": false,
+        "spawn_condition": {
+          "type": "building_operational",
+          "building_id": "ranch"
+        },
+        "count_toward_population": true
+      },
+      "behavior": {
+        "control_mode": "ai",
+        "allowed_directions": [
+          "down",
+          "left",
+          "right",
+          "up"
+        ],
+        "initial_direction": "down",
+        "uses_navigation": true,
+        "visual_only_production_animation": true,
+        "work_actions": [],
+        "tutorial_role": false
+      },
+      "sprites": {
+        "frame_width_px": 32,
+        "frame_height_px": 32,
+        "idle": {
+          "path": "res://assets/characters/npc_rancher.png",
+          "asset_status": "planned",
+          "sheet_width_px": null,
+          "sheet_height_px": null,
+          "columns": null,
+          "rows": null,
+          "frames_per_direction": null,
+          "direction_cells": { "down": [0, 0], "right": [1, 0], "up": [0, 1], "left": [1, 1] },
+          "mapping_status": "requires_visual_check"
+        },
+        "walk": {
+          "path": "res://assets/characters/npc_rancher_walk.png",
+          "asset_status": "planned",
+          "frames_per_direction": null
+        },
+        "work": []
+      },
+      "portrait": {
+        "path": "res://assets/characters/npc_rancher_portrait.png",
+        "asset_status": "planned"
+      },
+      "dialogue": {
+        "dialogue_group_id": "dialogue_npc_rancher",
+        "sample_lines_ko": []
+      }
+    },
+    {
+      "id": "npc_florist",
+      "role": "npc",
+      "resident_type": "worker",
+      "name": {
+        "ko": null,
+        "en": null,
+        "name_source": "undecided"
+      },
+      "species": {
+        "id": "squirrel",
+        "name_ko": "다람쥐",
+        "anthropomorphic": true,
+        "bipedal": true
+      },
+      "occupation": {
+        "id": "florist",
+        "name_ko": "꽃집 직원",
+        "responsibilities_ko": [
+          "꽃 가공 및 판매"
+        ],
+        "workplace_building_id": "flower_shop"
+      },
+      "appearance": null,
+      "personality_ko": [],
+      "hobbies_ko": [],
+      "background_ko": null,
+      "relationships": [],
+      "initial_location": {
+        "zone_id": "village",
+        "building_id": "flower_shop",
+        "spawn_tile": null
+      },
+      "availability": {
+        "development_stage": "C",
+        "configuration_status": "proposed",
+        "enabled": false,
+        "initially_present": false,
+        "spawn_condition": {
+          "type": "building_operational",
+          "building_id": "flower_shop"
+        },
+        "count_toward_population": true
+      },
+      "behavior": {
+        "control_mode": "ai",
+        "allowed_directions": [
+          "down",
+          "left",
+          "right",
+          "up"
+        ],
+        "initial_direction": "down",
+        "uses_navigation": true,
+        "visual_only_production_animation": true,
+        "work_actions": [],
+        "tutorial_role": false
+      },
+      "sprites": {
+        "frame_width_px": 32,
+        "frame_height_px": 32,
+        "idle": {
+          "path": "res://assets/characters/npc_florist.png",
+          "asset_status": "planned",
+          "sheet_width_px": null,
+          "sheet_height_px": null,
+          "columns": null,
+          "rows": null,
+          "frames_per_direction": null,
+          "direction_cells": { "down": [0, 0], "right": [1, 0], "up": [0, 1], "left": [1, 1] },
+          "mapping_status": "requires_visual_check"
+        },
+        "walk": {
+          "path": "res://assets/characters/npc_florist_walk.png",
+          "asset_status": "planned",
+          "frames_per_direction": null
+        },
+        "work": []
+      },
+      "portrait": {
+        "path": "res://assets/characters/npc_florist_portrait.png",
+        "asset_status": "planned"
+      },
+      "dialogue": {
+        "dialogue_group_id": "dialogue_npc_florist",
+        "sample_lines_ko": []
+      }
+    },
+    {
+      "id": "npc_shopkeeper",
+      "role": "npc",
+      "resident_type": "worker",
+      "name": {
+        "ko": null,
+        "en": null,
+        "name_source": "undecided"
+      },
+      "species": {
+        "id": "raccoon_dog",
+        "name_ko": "너구리",
+        "anthropomorphic": true,
+        "bipedal": true
+      },
+      "occupation": {
+        "id": "shopkeeper",
+        "name_ko": "잡화점 주인",
+        "responsibilities_ko": [
+          "생활용품 및 꾸미기 상품 판매"
+        ],
+        "workplace_building_id": "general_store"
+      },
+      "appearance": null,
+      "personality_ko": [],
+      "hobbies_ko": [],
+      "background_ko": null,
+      "relationships": [],
+      "initial_location": {
+        "zone_id": "village",
+        "building_id": "general_store",
+        "spawn_tile": null
+      },
+      "availability": {
+        "development_stage": "D",
+        "configuration_status": "proposed",
+        "enabled": false,
+        "initially_present": false,
+        "spawn_condition": {
+          "type": "building_operational",
+          "building_id": "general_store"
+        },
+        "count_toward_population": true
+      },
+      "behavior": {
+        "control_mode": "ai",
+        "allowed_directions": [
+          "down",
+          "left",
+          "right",
+          "up"
+        ],
+        "initial_direction": "down",
+        "uses_navigation": true,
+        "visual_only_production_animation": true,
+        "work_actions": [],
+        "tutorial_role": false
+      },
+      "sprites": {
+        "frame_width_px": 32,
+        "frame_height_px": 32,
+        "idle": {
+          "path": "res://assets/characters/npc_shopkeeper.png",
+          "asset_status": "planned",
+          "sheet_width_px": null,
+          "sheet_height_px": null,
+          "columns": null,
+          "rows": null,
+          "frames_per_direction": null,
+          "direction_cells": { "down": [0, 0], "right": [1, 0], "up": [0, 1], "left": [1, 1] },
+          "mapping_status": "requires_visual_check"
+        },
+        "walk": {
+          "path": "res://assets/characters/npc_shopkeeper_walk.png",
+          "asset_status": "planned",
+          "frames_per_direction": null
+        },
+        "work": []
+      },
+      "portrait": {
+        "path": "res://assets/characters/npc_shopkeeper_portrait.png",
+        "asset_status": "planned"
+      },
+      "dialogue": {
+        "dialogue_group_id": "dialogue_npc_shopkeeper",
+        "sample_lines_ko": []
+      }
+    }
+  ],
+  "resident_templates": [
+    {
+      "id": "npc_villager_a",
+      "resident_type": "villager",
+      "name_ko": null,
+      "species_id": null,
+      "occupation_id": null,
+      "zone_id": "village",
+      "enabled": false,
+      "count_toward_population": true,
+      "configuration_status": "proposed"
+    },
+    {
+      "id": "npc_villager_b",
+      "resident_type": "villager",
+      "name_ko": null,
+      "species_id": null,
+      "occupation_id": null,
+      "zone_id": "village",
+      "enabled": false,
+      "count_toward_population": true,
+      "configuration_status": "proposed"
+    },
+    {
+      "id": "npc_tourist",
+      "resident_type": "visitor",
+      "name_ko": null,
+      "species_id": null,
+      "occupation_id": null,
+      "zone_id": "village",
+      "enabled": false,
+      "count_toward_population": false,
+      "configuration_status": "future_expansion"
+    }
+  ],
+  "future_npc_candidates": [
+    {
+      "id": "npc_village_chief",
+      "species_id": "turtle",
+      "species_name_ko": "거북이",
+      "occupation_ko": "마을 이장",
+      "enabled": false,
+      "name_ko": null,
+      "configuration_status": "proposed",
+      "development_stage": null
+    },
+    {
+      "id": "npc_mail_carrier",
+      "species_id": "sparrow",
+      "species_name_ko": "참새",
+      "occupation_ko": "우편배달부",
+      "enabled": false,
+      "name_ko": null,
+      "configuration_status": "future_expansion"
+    },
+    {
+      "id": "npc_stationmaster",
+      "species_id": "owl",
+      "species_name_ko": "부엉이",
+      "occupation_ko": "기차역 역장",
+      "enabled": false,
+      "name_ko": null,
+      "configuration_status": "future_expansion"
+    }
+  ],
+  "runtime_rules": {
+    "fixed_npc_id": true,
+    "unique_id_required": true,
+    "player_name_stored_separately": true,
+    "spawn_policy": "after_assigned_building_operational",
+    "npc_visuals_independent_of_production": true,
+    "population_policy": "count_present_residents_once_exclude_visitors",
+    "runtime_save_data_separate": true,
+    "proposed_settings": [
+      "시설 가동 시 등장",
+      "주민 수 집계 방식",
+      "이동 및 스폰 동작"
+    ],
+    "notes_ko": [
+      "확정 NPC 3종을 우선 구현한다. 시작 시 토담이 있고 황보리와 곰두리는 해당 시설 운영 시 등장하는 방식은 제안이다.",
+      "확장 NPC는 종과 직업 후보만 기록하며 이름 및 외형 확정 전 비활성화한다.",
+      "시각적 NPC 활동과 실제 생산·재고 처리를 분리한다.",
+      "스프라이트 파일 경로는 리소스 제작 목록의 파일명을 기준으로 한다. 셀 배열 및 최종 임포트 검증은 별도로 한다.",
+      "NPC별 개별 배정 시설·위치·상태·대화 진행은 런타임 저장 데이터에서 분리 관리한다. 상세 대화는 향후 dialogues.json에서 관리한다."
+    ]
+  }
+}

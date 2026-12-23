@@ -1,0 +1,646 @@
+{
+  "schema_version": 1,
+  "balance_status": "prototype",
+  "tile_size_px": 32,
+  "buildings": [
+    {
+      "building_id": "bakery",
+      "name_ko": "빵집",
+      "zone_id": "village",
+      "category": "shop",
+      "phase": "A",
+      "footprint_tiles": {
+        "width": 6,
+        "height": 5
+      },
+      "build_cost_gold": 0,
+      "upgrade_base_cost_gold": 300,
+      "starting_building": true,
+      "optional": false,
+      "max_level": 3,
+      "unlock": {
+        "all_of": []
+      },
+      "inventory": {
+        "input_capacity": 30,
+        "output_capacity": 30,
+        "shared_capacity": 0,
+        "input_item_limits": {},
+        "starting_input": {
+          "flour": 12
+        }
+      },
+      "visual": {
+        "sprite_prefix": "bakery",
+        "sprite_size_px": {
+          "width": 192,
+          "height": 192
+        },
+        "pivot_px": {
+          "x": 96,
+          "y": 177
+        },
+        "levels": [
+          {
+            "level": 1,
+            "sprite_path": "res://assets/buildings/bakery_lv01.png"
+          },
+          {
+            "level": 2,
+            "sprite_path": "res://assets/buildings/bakery_lv02.png"
+          },
+          {
+            "level": 3,
+            "sprite_path": "res://assets/buildings/bakery_lv03.png"
+          }
+        ]
+      }
+    },
+    {
+      "building_id": "wheat_farm",
+      "name_ko": "밀밭",
+      "zone_id": "production",
+      "category": "farm",
+      "phase": "A",
+      "footprint_tiles": {
+        "width": 9,
+        "height": 8
+      },
+      "build_cost_gold": 200,
+      "upgrade_base_cost_gold": 200,
+      "starting_building": false,
+      "optional": false,
+      "max_level": 3,
+      "unlock": {
+        "all_of": [
+          {
+            "type": "item_sold",
+            "item_id": "bread",
+            "building_id": "bakery",
+            "count": 1
+          }
+        ]
+      },
+      "inventory": {
+        "input_capacity": 0,
+        "output_capacity": 60,
+        "shared_capacity": 0,
+        "input_item_limits": {},
+        "starting_input": {}
+      },
+      "visual": {
+        "sprite_prefix": "wheat_farm",
+        "sprite_size_px": {
+          "width": 192,
+          "height": 192
+        },
+        "pivot_px": {
+          "x": 96,
+          "y": 177
+        },
+        "levels": [
+          {
+            "level": 1,
+            "sprite_path": "res://assets/buildings/wheat_farm_lv01.png"
+          },
+          {
+            "level": 2,
+            "sprite_path": "res://assets/buildings/wheat_farm_lv02.png"
+          },
+          {
+            "level": 3,
+            "sprite_path": "res://assets/buildings/wheat_farm_lv03.png"
+          }
+        ]
+      }
+    },
+    {
+      "building_id": "flour_mill",
+      "name_ko": "제분소",
+      "zone_id": "production",
+      "category": "processor",
+      "phase": "A",
+      "footprint_tiles": {
+        "width": 8,
+        "height": 8
+      },
+      "build_cost_gold": 300,
+      "upgrade_base_cost_gold": 300,
+      "starting_building": false,
+      "optional": false,
+      "max_level": 3,
+      "unlock": {
+        "all_of": [
+          {
+            "type": "item_produced",
+            "item_id": "wheat",
+            "building_id": "wheat_farm",
+            "count": 1
+          }
+        ]
+      },
+      "inventory": {
+        "input_capacity": 30,
+        "output_capacity": 60,
+        "shared_capacity": 0,
+        "input_item_limits": {},
+        "starting_input": {}
+      },
+      "visual": {
+        "sprite_prefix": "flour_mill",
+        "sprite_size_px": {
+          "width": 192,
+          "height": 192
+        },
+        "pivot_px": {
+          "x": 96,
+          "y": 177
+        },
+        "levels": [
+          {
+            "level": 1,
+            "sprite_path": "res://assets/buildings/flour_mill_lv01.png"
+          },
+          {
+            "level": 2,
+            "sprite_path": "res://assets/buildings/flour_mill_lv02.png"
+          },
+          {
+            "level": 3,
+            "sprite_path": "res://assets/buildings/flour_mill_lv03.png"
+          }
+        ]
+      }
+    },
+    {
+      "building_id": "warehouse",
+      "name_ko": "창고",
+      "zone_id": "production",
+      "category": "storage",
+      "phase": "A",
+      "footprint_tiles": {
+        "width": 7,
+        "height": 5
+      },
+      "build_cost_gold": 400,
+      "upgrade_base_cost_gold": 400,
+      "starting_building": false,
+      "optional": true,
+      "max_level": 3,
+      "unlock": {
+        "all_of": [
+          {
+            "type": "building_constructed",
+            "building_id": "flour_mill"
+          }
+        ]
+      },
+      "inventory": {
+        "input_capacity": 0,
+        "output_capacity": 0,
+        "shared_capacity": 120,
+        "input_item_limits": {},
+        "starting_input": {}
+      },
+      "visual": {
+        "sprite_prefix": "warehouse",
+        "sprite_size_px": null,
+        "pivot_px": null,
+        "levels": [
+          {
+            "level": 1,
+            "sprite_path": null
+          },
+          {
+            "level": 2,
+            "sprite_path": null
+          },
+          {
+            "level": 3,
+            "sprite_path": null
+          }
+        ]
+      }
+    },
+    {
+      "building_id": "coffee_farm",
+      "name_ko": "커피농장",
+      "zone_id": "production",
+      "category": "farm",
+      "phase": "B",
+      "footprint_tiles": {
+        "width": 9,
+        "height": 7
+      },
+      "build_cost_gold": 800,
+      "upgrade_base_cost_gold": 800,
+      "starting_building": false,
+      "optional": false,
+      "max_level": 3,
+      "unlock": {
+        "all_of": [
+          {
+            "type": "item_sold",
+            "item_id": "bread",
+            "building_id": "bakery",
+            "count": 40
+          }
+        ]
+      },
+      "inventory": {
+        "input_capacity": 0,
+        "output_capacity": 60,
+        "shared_capacity": 0,
+        "input_item_limits": {},
+        "starting_input": {}
+      },
+      "visual": {
+        "sprite_prefix": "coffee_farm",
+        "sprite_size_px": null,
+        "pivot_px": null,
+        "levels": [
+          {
+            "level": 1,
+            "sprite_path": null
+          },
+          {
+            "level": 2,
+            "sprite_path": null
+          },
+          {
+            "level": 3,
+            "sprite_path": null
+          }
+        ]
+      }
+    },
+    {
+      "building_id": "coffee_roastery",
+      "name_ko": "로스팅 시설",
+      "zone_id": "production",
+      "category": "processor",
+      "phase": "B",
+      "footprint_tiles": {
+        "width": 7,
+        "height": 5
+      },
+      "build_cost_gold": 1000,
+      "upgrade_base_cost_gold": 1000,
+      "starting_building": false,
+      "optional": false,
+      "max_level": 3,
+      "unlock": {
+        "all_of": [
+          {
+            "type": "item_produced",
+            "item_id": "coffee_cherry",
+            "building_id": "coffee_farm",
+            "count": 1
+          }
+        ]
+      },
+      "inventory": {
+        "input_capacity": 30,
+        "output_capacity": 60,
+        "shared_capacity": 0,
+        "input_item_limits": {},
+        "starting_input": {}
+      },
+      "visual": {
+        "sprite_prefix": "coffee_roastery",
+        "sprite_size_px": null,
+        "pivot_px": null,
+        "levels": [
+          {
+            "level": 1,
+            "sprite_path": null
+          },
+          {
+            "level": 2,
+            "sprite_path": null
+          },
+          {
+            "level": 3,
+            "sprite_path": null
+          }
+        ]
+      }
+    },
+    {
+      "building_id": "cafe",
+      "name_ko": "카페",
+      "zone_id": "village",
+      "category": "shop",
+      "phase": "B",
+      "footprint_tiles": {
+        "width": 6,
+        "height": 5
+      },
+      "build_cost_gold": 1200,
+      "upgrade_base_cost_gold": 1200,
+      "starting_building": false,
+      "optional": false,
+      "max_level": 3,
+      "unlock": {
+        "all_of": [
+          {
+            "type": "item_produced",
+            "item_id": "coffee_beans",
+            "building_id": "coffee_roastery",
+            "count": 1
+          }
+        ]
+      },
+      "inventory": {
+        "input_capacity": 60,
+        "output_capacity": 40,
+        "shared_capacity": 0,
+        "input_item_limits": {
+          "coffee_beans": 40,
+          "milk": 20
+        },
+        "starting_input": {}
+      },
+      "visual": {
+        "sprite_prefix": "cafe",
+        "sprite_size_px": null,
+        "pivot_px": null,
+        "levels": [
+          {
+            "level": 1,
+            "sprite_path": null
+          },
+          {
+            "level": 2,
+            "sprite_path": null
+          },
+          {
+            "level": 3,
+            "sprite_path": null
+          }
+        ]
+      }
+    },
+    {
+      "building_id": "ranch",
+      "name_ko": "목장",
+      "zone_id": "production",
+      "category": "farm",
+      "phase": "B",
+      "footprint_tiles": {
+        "width": 8,
+        "height": 5
+      },
+      "build_cost_gold": 1500,
+      "upgrade_base_cost_gold": 1500,
+      "starting_building": false,
+      "optional": false,
+      "max_level": 3,
+      "unlock": {
+        "all_of": [
+          {
+            "type": "shop_items_sold",
+            "building_id": "cafe",
+            "count": 20
+          }
+        ]
+      },
+      "inventory": {
+        "input_capacity": 0,
+        "output_capacity": 60,
+        "shared_capacity": 0,
+        "input_item_limits": {},
+        "starting_input": {}
+      },
+      "visual": {
+        "sprite_prefix": "ranch",
+        "sprite_size_px": null,
+        "pivot_px": null,
+        "levels": [
+          {
+            "level": 1,
+            "sprite_path": null
+          },
+          {
+            "level": 2,
+            "sprite_path": null
+          },
+          {
+            "level": 3,
+            "sprite_path": null
+          }
+        ]
+      }
+    },
+    {
+      "building_id": "flower_farm",
+      "name_ko": "꽃밭",
+      "zone_id": "production",
+      "category": "farm",
+      "phase": "C",
+      "footprint_tiles": {
+        "width": 9,
+        "height": 5
+      },
+      "build_cost_gold": 1800,
+      "upgrade_base_cost_gold": 1800,
+      "starting_building": false,
+      "optional": false,
+      "max_level": 3,
+      "unlock": {
+        "all_of": [
+          {
+            "type": "shop_items_sold",
+            "building_id": "cafe",
+            "count": 40
+          }
+        ]
+      },
+      "inventory": {
+        "input_capacity": 0,
+        "output_capacity": 60,
+        "shared_capacity": 0,
+        "input_item_limits": {},
+        "starting_input": {}
+      },
+      "visual": {
+        "sprite_prefix": "flower_farm",
+        "sprite_size_px": null,
+        "pivot_px": null,
+        "levels": [
+          {
+            "level": 1,
+            "sprite_path": null
+          },
+          {
+            "level": 2,
+            "sprite_path": null
+          },
+          {
+            "level": 3,
+            "sprite_path": null
+          }
+        ]
+      }
+    },
+    {
+      "building_id": "flower_shop",
+      "name_ko": "꽃집",
+      "zone_id": "village",
+      "category": "shop",
+      "phase": "C",
+      "footprint_tiles": {
+        "width": 5,
+        "height": 4
+      },
+      "build_cost_gold": 2000,
+      "upgrade_base_cost_gold": 2000,
+      "starting_building": false,
+      "optional": false,
+      "max_level": 3,
+      "unlock": {
+        "all_of": [
+          {
+            "type": "building_items_produced",
+            "building_id": "flower_farm",
+            "count": 1
+          }
+        ]
+      },
+      "inventory": {
+        "input_capacity": 60,
+        "output_capacity": 40,
+        "shared_capacity": 0,
+        "input_item_limits": {
+          "tulip": 30,
+          "rose": 30
+        },
+        "starting_input": {}
+      },
+      "visual": {
+        "sprite_prefix": "flower_shop",
+        "sprite_size_px": null,
+        "pivot_px": null,
+        "levels": [
+          {
+            "level": 1,
+            "sprite_path": null
+          },
+          {
+            "level": 2,
+            "sprite_path": null
+          },
+          {
+            "level": 3,
+            "sprite_path": null
+          }
+        ]
+      }
+    },
+    {
+      "building_id": "house",
+      "name_ko": "주민 주택",
+      "zone_id": "village",
+      "category": "housing",
+      "phase": "C",
+      "footprint_tiles": {
+        "width": 4,
+        "height": 4
+      },
+      "build_cost_gold": 1000,
+      "upgrade_base_cost_gold": 1000,
+      "starting_building": false,
+      "optional": true,
+      "max_level": 3,
+      "unlock": {
+        "all_of": [
+          {
+            "type": "village_level",
+            "level": 2
+          }
+        ]
+      },
+      "inventory": {
+        "input_capacity": 0,
+        "output_capacity": 0,
+        "shared_capacity": 0,
+        "input_item_limits": {},
+        "starting_input": {}
+      },
+      "visual": {
+        "sprite_prefix": "house",
+        "sprite_size_px": null,
+        "pivot_px": null,
+        "levels": [
+          {
+            "level": 1,
+            "sprite_path": null
+          },
+          {
+            "level": 2,
+            "sprite_path": null
+          },
+          {
+            "level": 3,
+            "sprite_path": null
+          }
+        ]
+      }
+    },
+    {
+      "building_id": "general_store",
+      "name_ko": "잡화점",
+      "zone_id": "village",
+      "category": "shop",
+      "phase": "D",
+      "footprint_tiles": {
+        "width": 6,
+        "height": 4
+      },
+      "build_cost_gold": 3000,
+      "upgrade_base_cost_gold": 3000,
+      "starting_building": false,
+      "optional": false,
+      "max_level": 3,
+      "unlock": {
+        "all_of": [
+          {
+            "type": "shop_items_sold",
+            "building_id": "flower_shop",
+            "count": 30
+          },
+          {
+            "type": "building_constructed",
+            "building_id": "cafe"
+          }
+        ]
+      },
+      "inventory": {
+        "input_capacity": 0,
+        "output_capacity": 40,
+        "shared_capacity": 0,
+        "input_item_limits": {},
+        "starting_input": {}
+      },
+      "visual": {
+        "sprite_prefix": "general_store",
+        "sprite_size_px": null,
+        "pivot_px": null,
+        "levels": [
+          {
+            "level": 1,
+            "sprite_path": null
+          },
+          {
+            "level": 2,
+            "sprite_path": null
+          },
+          {
+            "level": 3,
+            "sprite_path": null
+          }
+        ]
+      }
+    }
+  ]
+}

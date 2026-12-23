@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "balance_status": "prototype",
+  "inventory_policy": {
+    "expires": false,
+    "quantity_type": "integer"
+  },
+  "items": [
+    {
+      "item_id": "gold",
+      "name_ko": "골드",
+      "phase": "A",
+      "categories": [
+        "currency"
+      ],
+      "storage": "wallet",
+      "icon_path": "res://assets/items/item_gold.png",
+      "sale": null
+    },
+    {
+      "item_id": "wheat",
+      "name_ko": "밀",
+      "phase": "A",
+      "categories": [
+        "raw_material"
+      ],
+      "storage": "inventory",
+      "icon_path": "res://assets/items/item_wheat.png",
+      "sale": null
+    },
+    {
+      "item_id": "flour",
+      "name_ko": "밀가루",
+      "phase": "A",
+      "categories": [
+        "processed_material"
+      ],
+      "storage": "inventory",
+      "icon_path": "res://assets/items/item_flour.png",
+      "sale": null
+    },
+    {
+      "item_id": "bread",
+      "name_ko": "식빵",
+      "phase": "A",
+      "categories": [
+        "product"
+      ],
+      "storage": "inventory",
+      "icon_path": "res://assets/items/item_bread.png",
+      "sale": {
+        "shop_id": "bakery",
+        "unit_price_gold": 10
+      }
+    },
+    {
+      "item_id": "coffee_cherry",
+      "name_ko": "커피 열매",
+      "phase": "B",
+      "categories": [
+        "raw_material"
+      ],
+      "storage": "inventory",
+      "icon_path": null,
+      "sale": null
+    },
+    {
+      "item_id": "coffee_beans",
+      "name_ko": "원두",
+      "phase": "B",
+      "categories": [
+        "processed_material"
+      ],
+      "storage": "inventory",
+      "icon_path": null,
+      "sale": null
+    },
+    {
+      "item_id": "milk",
+      "name_ko": "우유",
+      "phase": "B",
+      "categories": [
+        "raw_material"
+      ],
+      "storage": "inventory",
+      "icon_path": null,
+      "sale": null
+    },
+    {
+      "item_id": "egg",
+      "name_ko": "달걀",
+      "phase": "B",
+      "categories": [
+        "raw_material"
+      ],
+      "storage": "inventory",
+      "icon_path": null,
+      "sale": null
+    },
+    {
+      "item_id": "americano",
+      "name_ko": "아메리카노",
+      "phase": "B",
+      "categories": [
+        "product"
+      ],
+      "storage": "inventory",
+      "icon_path": null,
+      "sale": {
+        "shop_id": "cafe",
+        "unit_price_gold": 20
+      }
+    },
+    {
+      "item_id": "latte",
+      "name_ko": "카페라테",
+      "phase": "B",
+      "categories": [
+        "product"
+      ],
+      "storage": "inventory",
+      "icon_path": null,
+      "sale": {
+        "shop_id": "cafe",
+        "unit_price_gold": 30
+      }
+    },
+    {
+      "item_id": "tulip",
+      "name_ko": "튤립",
+      "phase": "C",
+      "categories": [
+        "raw_material",
+        "product"
+      ],
+      "storage": "inventory",
+      "icon_path": null,
+      "sale": {
+        "shop_id": "flower_shop",
+        "unit_price_gold": 12
+      }
+    },
+    {
+      "item_id": "rose",
+      "name_ko": "장미",
+      "phase": "C",
+      "categories": [
+        "raw_material",
+        "product"
+      ],
+      "storage": "inventory",
+      "icon_path": null,
+      "sale": {
+        "shop_id": "flower_shop",
+        "unit_price_gold": 16
+      }
+    },
+    {
+      "item_id": "bouquet",
+      "name_ko": "꽃다발",
+      "phase": "C",
+      "categories": [
+        "product"
+      ],
+      "storage": "inventory",
+      "icon_path": null,
+      "sale": {
+        "shop_id": "flower_shop",
+        "unit_price_gold": 40
+      }
+    },
+    {
+      "item_id": "wooden_box",
+      "name_ko": "나무 상자",
+      "phase": "D",
+      "categories": [
+        "product"
+      ],
+      "storage": "inventory",
+      "icon_path": null,
+      "sale": {
+        "shop_id": "general_store",
+        "unit_price_gold": 8
+      }
+    }
+  ]
+}

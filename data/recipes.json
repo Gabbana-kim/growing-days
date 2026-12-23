@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "balance_status": "prototype",
+  "source": "마을이_자라는_시간_생산_및_경제_시스템_설계서_v0.1.md 3.2, 5",
+  "notes_ko": [
+    "slot=production: 입력 재고를 소비하여 출력 재고 생성",
+    "slot=sale: 출력(없으면 입력) 재고의 상품을 소비하여 gold_reward 지급",
+    "cost_gold: 작업 시작 시 차감되는 골드(잡화점 도매)",
+    "duration_ms는 Lv1 기준이며 레벨 시간 배율을 곱한다"
+  ],
+  "recipes": [
+    { "recipe_id": "grow_wheat", "building_id": "wheat_farm", "slot": "production", "inputs": {}, "outputs": { "wheat": 1 }, "duration_ms": 10000, "cost_gold": 0, "gold_reward": 0 },
+    { "recipe_id": "mill_flour", "building_id": "flour_mill", "slot": "production", "inputs": { "wheat": 1 }, "outputs": { "flour": 1 }, "duration_ms": 10000, "cost_gold": 0, "gold_reward": 0 },
+    { "recipe_id": "bake_bread", "building_id": "bakery", "slot": "production", "inputs": { "flour": 1 }, "outputs": { "bread": 1 }, "duration_ms": 15000, "cost_gold": 0, "gold_reward": 0 },
+    { "recipe_id": "sell_bread", "building_id": "bakery", "slot": "sale", "inputs": { "bread": 1 }, "outputs": {}, "duration_ms": 5000, "cost_gold": 0, "gold_reward": 10 },
+
+    { "recipe_id": "grow_coffee", "building_id": "coffee_farm", "slot": "production", "inputs": {}, "outputs": { "coffee_cherry": 1 }, "duration_ms": 12000, "cost_gold": 0, "gold_reward": 0 },
+    { "recipe_id": "roast_coffee", "building_id": "coffee_roastery", "slot": "production", "inputs": { "coffee_cherry": 1 }, "outputs": { "coffee_beans": 1 }, "duration_ms": 12000, "cost_gold": 0, "gold_reward": 0 },
+    { "recipe_id": "brew_latte", "building_id": "cafe", "slot": "production", "inputs": { "coffee_beans": 1, "milk": 1 }, "outputs": { "latte": 1 }, "duration_ms": 25000, "cost_gold": 0, "gold_reward": 0 },
+    { "recipe_id": "brew_americano", "building_id": "cafe", "slot": "production", "inputs": { "coffee_beans": 1 }, "outputs": { "americano": 1 }, "duration_ms": 20000, "cost_gold": 0, "gold_reward": 0 },
+    { "recipe_id": "sell_latte", "building_id": "cafe", "slot": "sale", "inputs": { "latte": 1 }, "outputs": {}, "duration_ms": 5000, "cost_gold": 0, "gold_reward": 30 },
+    { "recipe_id": "sell_americano", "building_id": "cafe", "slot": "sale", "inputs": { "americano": 1 }, "outputs": {}, "duration_ms": 5000, "cost_gold": 0, "gold_reward": 20 },
+    { "recipe_id": "ranch_milk", "building_id": "ranch", "slot": "production", "inputs": {}, "outputs": { "milk": 1 }, "duration_ms": 20000, "cost_gold": 0, "gold_reward": 0 },
+    { "recipe_id": "ranch_egg", "building_id": "ranch", "slot": "production", "inputs": {}, "outputs": { "egg": 1 }, "duration_ms": 30000, "cost_gold": 0, "gold_reward": 0 },
+
+    { "recipe_id": "grow_tulip", "building_id": "flower_farm", "slot": "production", "inputs": {}, "outputs": { "tulip": 1 }, "duration_ms": 15000, "cost_gold": 0, "gold_reward": 0 },
+    { "recipe_id": "grow_rose", "building_id": "flower_farm", "slot": "production", "inputs": {}, "outputs": { "rose": 1 }, "duration_ms": 20000, "cost_gold": 0, "gold_reward": 0 },
+    { "recipe_id": "make_bouquet", "building_id": "flower_shop", "slot": "production", "inputs": { "tulip": 1, "rose": 1 }, "outputs": { "bouquet": 1 }, "duration_ms": 25000, "cost_gold": 0, "gold_reward": 0 },
+    { "recipe_id": "sell_bouquet", "building_id": "flower_shop", "slot": "sale", "inputs": { "bouquet": 1 }, "outputs": {}, "duration_ms": 5000, "cost_gold": 0, "gold_reward": 40 },
+    { "recipe_id": "sell_tulip", "building_id": "flower_shop", "slot": "sale", "inputs": { "tulip": 1 }, "outputs": {}, "duration_ms": 5000, "cost_gold": 0, "gold_reward": 12 },
+    { "recipe_id": "sell_rose", "building_id": "flower_shop", "slot": "sale", "inputs": { "rose": 1 }, "outputs": {}, "duration_ms": 5000, "cost_gold": 0, "gold_reward": 16 },
+
+    { "recipe_id": "wholesale_wooden_box", "building_id": "general_store", "slot": "production", "inputs": {}, "outputs": { "wooden_box": 1 }, "duration_ms": 15000, "cost_gold": 3, "gold_reward": 0 },
+    { "recipe_id": "sell_wooden_box", "building_id": "general_store", "slot": "sale", "inputs": { "wooden_box": 1 }, "outputs": {}, "duration_ms": 5000, "cost_gold": 0, "gold_reward": 8 }
+  ]
+}
