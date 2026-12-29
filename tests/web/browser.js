@@ -42,7 +42,8 @@ let bad = 0; const ck = (n, ok, d) => { if (!ok) bad++; console.log(`[${sc}]`, o
     const s0 = await ev(`(GAME.world.focus(800,450),JSON.stringify([GAME.sim.gold,GAME.sim.buildings.length]))`);
     await cmd('Page.reload'); await until(`!!document.querySelector('.start')&&!document.querySelector('.start').hidden`); await click('.start'); ck('새로고침 뒤 이어하기', await ev(`GAME.sim.player_name==='보리'&&GAME.sim.buildings.length===${JSON.parse(s0)[1]}&&GAME.sim.gold>=${JSON.parse(s0)[0]}&&GAME.quests.s.recruited.includes('npc_farmer')`), s0);
   } else {
-    await click('.skip'); await until(`!document.querySelector('#hud').hidden`); await until(`!document.querySelector('#dialogue').hidden`); await click('.skip'); await ev(`GAME.sim.tutorial_skipped`);
+    await click('.skip'); await until(`!document.querySelector('#hud').hidden`); await until(`!document.querySelector('#dialogue').hidden`); await sleep(900);
+    ck('초상화는 패널 위, 글과 안 겹침', await ev(`(()=>{const q=s=>document.querySelector('#dialogue '+s).getBoundingClientRect(),o=q('.portrait'),b=q('.box'),n=document.querySelector('#dialogue .name'),t=n.textContent;n.textContent='가나다라마바사아자차카타';const w=q('.name');n.textContent=t;return o.top<b.top-o.height/2&&o.bottom<=q('p').top&&w.left>=o.right&&w.right<=b.right})()`)); await shot('0talk'); await click('.skip'); await ev(`GAME.sim.tutorial_skipped`);
     if (sc === 'late') {
       // 검사용으로 골드를 넣고 시간을 돌려 모든 시설을 정상 해금 경로로 짓는다
       await ev(`(()=>{const s=GAME.sim;for(let i=0;i<4000&&s.buildings.length<13;i++){s.gold=Math.max(s.gold,20000);for(const id of s.data.order)s.build(id);s.advance(10000)}for(const b of s.buildings)for(let l=b.level;l<(b.building_id==='house'?2:3);l++){s.gold+=9999;s.upgrade(b)}s.advance(60000)})()`);

@@ -62,6 +62,7 @@ foreach ($n in 'npc_baker','npc_farmer','npc_miller') { Add-Job2 "$a\characters\
 foreach ($n in 'npc_baker','npc_farmer','npc_miller','protagonist') { Add-Job2 "$a\characters\sprites\${n}_walk.png" "${n}_walk.png" 256 $false }
 Add-Job2 "$a\effects\effect_rare_item_acquire.png" 'effect_rare_item_acquire.png' 512 $false
 Add-Job2 "$a\characters\portrait_hwangbori.png" 'portrait_npc_farmer.png' 320
+Add-Job2 "$a\characters\portraits\portrait_todam.png" 'portrait_npc_baker.png' 320
 Add-Job2 "$a\characters\portraits\portrait_protagonist.png" 'portrait_protagonist.png' 320
 foreach ($n in 'grass_tileset','dirt_tileset','farmland_tileset','placement_valid','placement_invalid') { Add-Job2 "$a\tiles\$n.png.png" "$n.png" 128 $false }
 foreach ($n in 'hud_currency_panel','hud_level_panel','hud_population_panel','bottom_menu_panel') { Add-Job2 "$a\ui\$n.png" "$n.png" 864 $false }
