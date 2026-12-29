@@ -5,7 +5,7 @@
   class World {
     constructor(canvas, img, data) {
       this.cv = canvas; this.ctx = canvas.getContext('2d'); this.img = img; this.data = data;
-      this.zone = 'village'; this.cam = {}; this.pops = []; this.people = {}; this.born = {}; this.last = {}; this.tint = {}; this.ground = {};
+      this.zone = 'village'; this.cam = {}; this.pops = []; this.people = {}; this.born = {}; this.last = {}; this.fx = []; this.regular = []; this.tint = {}; this.ground = {};
       this.onTap = () => {}; this.placing = null; this.t = 0;
       for (const z of Object.values(data.zones)) this.cam[z.zone_id] = { x: (z.initial_camera_tile[0] + .5) * T, y: (z.initial_camera_tile[1] + .5) * T, z: 1.6 };
       this.resize(); addEventListener('resize', () => this.resize()); this.bindInput();
@@ -107,7 +107,7 @@
     // ---------------------------------------------------------- 땅
     drawGround() {
       const z = this.data.zones[this.zone], g = this.ctx;
-      if (z.background) { g.imageSmoothingEnabled = true; g.drawImage(this.img['map_village_stage1.jpg'], 0, 0); return; }
+      if (z.background) { g.imageSmoothingEnabled = true; g.drawImage(this.img[z.background.path.split('/').pop().replace('.png', '.jpg')], 0, 0); return; }
       if (!this.ground[this.zone]) {
         const c = document.createElement('canvas'); [c.width, c.height] = this.size; const q = c.getContext('2d');
         q.fillStyle = q.createPattern(this.img['grass_tileset.png'], 'repeat'); q.fillRect(0, 0, c.width, c.height);
@@ -153,9 +153,9 @@
       }
     }
     drawPerson(id, p) {
-      const g = this.ctx, [c, r] = WEB.cells[p.dir], bob = p.to ? -Math.abs(Math.sin(this.t * 9)) * 2.5 : Math.sin(this.t * 2.6) * .5 - .5;
-      this.shadow(p.x, p.y - 1, 9, 3); g.imageSmoothingEnabled = false; g.drawImage(this.img[id + '.png'], c * 32, r * 32, 32, 32, p.x - 16, p.y - 30 + bob, 32, 32);
-      this.text(p.name, p.x, p.y - 34, 10);
+      const g = this.ctx, c = p.to ? Math.floor(this.t * 7) % 4 : 1, r = WEB.walkRow[p.dir];
+      this.shadow(p.x, p.y - 1, 9, 3); g.imageSmoothingEnabled = true; g.drawImage(this.img[id + '_walk.png'], c * 64, r * 64, 64, 64, p.x - 20, p.y - 37, 40, 40);
+      this.text((this.regular.includes(id) ? '★ ' : '') + p.name, p.x, p.y - 38, 10);
     }
     drawSay(p) {
       if (p.sayT <= 0) return;
@@ -178,6 +178,13 @@
     drawDeco(o) { const { d, im, w, h } = this.decoSize(o.id), cx = (o.x + d.t[0] / 2) * T, by = (o.y + d.t[1]) * T - 3; this.shadow(cx, by - 1, w * .42, 4); this.blit(im, cx - w / 2, by - h, w, h); }
 
     pop(b, text, col) { const bx = this.box(b); this.pops.push({ zone: b.zone_id, x: bx.x + (Math.random() - .5) * 50, y: bx.y - bx.h - 24, text, col, t: 0 }); if (this.pops.length > 24) this.pops.shift(); }
+    /** 희귀 아이템 획득 연출 (effect_rare_item_acquire: 64px × 8프레임) */
+    rare(b, icon, text) { const bx = this.box(b); this.fx.push({ zone: b.zone_id, x: bx.x, y: bx.y - bx.h * .6, icon, text, t: 0 }); }
+    drawFx(f) {
+      const g = this.ctx, k = f.t / 1.8, y = f.y - 30 * k; g.imageSmoothingEnabled = false; g.globalAlpha = Math.min(1, (1 - k) * 3);
+      g.drawImage(this.img['effect_rare_item_acquire.png'], Math.min(7, Math.floor(k * 8)) * 64, 0, 64, 64, f.x - 64, y - 64, 128, 128);
+      g.drawImage(this.img[f.icon], f.x - 20, y - 20, 40, 40); this.text(f.text, f.x, y - 34, 15, '#ffd75e'); g.globalAlpha = 1;
+    }
     /** 누적 생산·판매가 늘어난 만큼 건물 위에 글자를 띄운다. 판매가 있었으면 true. */
     checkPops(sim, quiet) {
       let sold = false;
@@ -224,6 +231,7 @@
         const o = this.placing, [w, h] = WEB.decos.find(q => q.id === o.id).t, im = this.img[this.decoOk(decos, o.id, o.x, o.y, this.zone) ? 'placement_valid.png' : 'placement_invalid.png'];
         g.globalAlpha = .75; this.drawDeco(o); g.imageSmoothingEnabled = false; g.globalAlpha = .6; for (let i = 0; i < w; i++) for (let j = 0; j < h; j++) g.drawImage(im, (o.x + i) * T, (o.y + j) * T); g.globalAlpha = 1;
       }
+      this.fx = this.fx.filter(f => (f.t += dt) < 1.8); for (const f of this.fx) if (f.zone === this.zone) this.drawFx(f);
       this.pops = this.pops.filter(p => (p.t += dt) < 1.6);
       for (const p of this.pops) if (p.zone === this.zone) { g.globalAlpha = Math.min(1, (1.6 - p.t) * 1.4); this.text(p.text, p.x, p.y - 30 * (1 - (1 - p.t / 1.6) ** 2), 15, p.col); g.globalAlpha = 1; }
     }

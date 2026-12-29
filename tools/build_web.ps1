@@ -10,7 +10,7 @@ New-Item -ItemType Directory -Force $out, (Join-Path $web 'js') | Out-Null
 $utf8 = New-Object Text.UTF8Encoding $false
 
 # ---- 1) 게임 데이터
-$parts = foreach ($n in 'buildings','items','recipes','logistics','economy','zones','characters','residents','tutorial') {
+$parts = foreach ($n in 'buildings','items','recipes','logistics','economy','zones','characters','residents','tutorial','quest') {
   '"' + $n + '": ' + [IO.File]::ReadAllText("$root\data\$n.json", $utf8)
 }
 [IO.File]::WriteAllText("$web\js\data.js", "// 자동 생성 파일 (tools/build_web.ps1) - 직접 고치지 말고 data/*.json 을 고치세요.`nvar GD_DATA = {`n" + ($parts -join ",`n") + "`n};`n", $utf8)
@@ -52,13 +52,17 @@ public static class Img {
 $a = "$root\assets"
 $jobs = @()
 function Add-Job2($src, $dst, $max, $trim = $true, $jpg = $false) { $script:jobs += ,@($src, $dst, $max, $trim, $jpg) }
-Get-ChildItem "$a\buildings\*.png"   | ForEach-Object { Add-Job2 $_.FullName $_.Name 520 }
+# 게임 데이터(buildings.json)에 있는 시설의 그림만 넣는다. 목장(ranch)은 소·닭 통합 그림(farm)을 쓴다.
+$ids = @(([IO.File]::ReadAllText("$root\data\buildings.json", $utf8) | ConvertFrom-Json).buildings | ForEach-Object { $_.building_id })
+Get-ChildItem "$a\buildings\*.png" | Where-Object { $_.Name -eq 'construction_site.png' -or $ids -contains ($_.BaseName -replace '_lv\d+$', '') } | ForEach-Object { Add-Job2 $_.FullName $_.Name 520 }
+foreach ($n in 1..3) { Add-Job2 "$a\buildings\farm_lv0$n.png" "ranch_lv0$n.png" 520 }
 Get-ChildItem "$a\decorations\*.png" | ForEach-Object { Add-Job2 $_.FullName $_.Name 256 }
 Get-ChildItem "$a\items\*.png", "$a\crops\*.png" | ForEach-Object { Add-Job2 $_.FullName $_.Name 128 $false }
-foreach ($n in 'npc_baker','npc_farmer','npc_miller','protagonist') { Add-Job2 "$a\characters\$n.png" "$n.png" 64 $false }
+foreach ($n in 'npc_baker','npc_farmer','npc_miller') { Add-Job2 "$a\characters\$n.png" "$n.png" 64 $false }
+foreach ($n in 'npc_baker','npc_farmer','npc_miller','protagonist') { Add-Job2 "$a\characters\sprites\${n}_walk.png" "${n}_walk.png" 256 $false }
+Add-Job2 "$a\effects\effect_rare_item_acquire.png" 'effect_rare_item_acquire.png' 512 $false
 Add-Job2 "$a\characters\portrait_hwangbori.png" 'portrait_npc_farmer.png' 320
-$cat = Get-ChildItem "$root\참고용 이미지\올리브 앞치마의*.png" | Select-Object -First 1
-if ($cat) { Add-Job2 $cat.FullName 'portrait_protagonist.png' 320 }
+Add-Job2 "$a\characters\portraits\portrait_protagonist.png" 'portrait_protagonist.png' 320
 foreach ($n in 'grass_tileset','dirt_tileset','farmland_tileset','placement_valid','placement_invalid') { Add-Job2 "$a\tiles\$n.png.png" "$n.png" 128 $false }
 foreach ($n in 'hud_currency_panel','hud_level_panel','hud_population_panel','bottom_menu_panel') { Add-Job2 "$a\ui\$n.png" "$n.png" 864 $false }
 foreach ($n in 'icon_build','icon_trade','icon_quest','icon_settings','icon_locked','icon_add_building','button_close') { Add-Job2 "$a\ui\$n.png" "$n.png" 128 }
@@ -69,6 +73,7 @@ Add-Job2 "$a\ui\title\app_icon.png" 'app_icon.png' 192 $false
 Add-Job2 "$a\ui\title\title_background.png" 'title_background.jpg' 1600 $false $true
 Add-Job2 "$a\ui\title\loading_background.png" 'loading_background.jpg' 1600 $false $true
 Add-Job2 "$a\map\map_village_stage1.png" 'map_village_stage1.jpg' 4000 $false $true
+foreach ($n in 'map_production','map_cultivation') { Add-Job2 "$a\maps\$n.png" "$n.jpg" 4000 $false $true }
 foreach ($j in $jobs) { $s = [Img]::Run($j[0], "$out\$($j[1])", $j[2], $j[3], $j[4]); Write-Host "$($j[1]) $s" }
 # 게임이 읽을 그림 목록
 $names = ($jobs | ForEach-Object { '"' + $_[1] + '"' }) -join ','

@@ -2,22 +2,23 @@
 (function () {
   'use strict';
   const { GameData, VillageSim, Tutorial, validateName, sum } = GD;
-  const $ = s => document.querySelector(s), data = new GameData(GD_DATA), KEY = 'growing_days_web_v1', now = () => Date.now() / 1000, F = n => n.toLocaleString('ko-KR');
+  const $ = s => document.querySelector(s), data = new GameData(WEB.patch(GD_DATA)), KEY = 'growing_days_web_v1', now = () => Date.now() / 1000, F = n => n.toLocaleString('ko-KR');
   const freshLog = () => ({ play: 0, taps: 0, acts: 0, events: [] });
-  let sim, world, decos = [], log = freshLog(), set = { bgm: true, sfx: true, speed: 1 }, running = false, img = {};
+  let sim, quests, world, decos = [], log = freshLog(), set = { bgm: true, sfx: true, speed: 1 }, running = false, img = {};
   const newSim = () => new VillageSim(data, { villageLevel: WEB.villageLevel });
 
   // ============================================================ 저장
   const clear = () => { try { localStorage.removeItem(KEY); localStorage.removeItem(KEY + '.bak'); } catch (e) { /* 저장 불가 환경 */ } };
+  const newQuests = saved => new Quests(GD_DATA.quest.quests, WEB.quest).load(saved, sim);
   let saveWarned = false;
   function save() {
-    try { const old = localStorage.getItem(KEY); if (old) localStorage.setItem(KEY + '.bak', old); localStorage.setItem(KEY, JSON.stringify({ sim: sim.toDict(), decos, log, set })); }
+    try { const old = localStorage.getItem(KEY); if (old) localStorage.setItem(KEY + '.bak', old); localStorage.setItem(KEY, JSON.stringify({ sim: sim.toDict(), quest: quests.toDict(), decos, log, set })); }
     catch (e) { if (!saveWarned) { saveWarned = true; toast('이 브라우저에서는 저장이 되지 않아요', 5); } }
   }
   function load() {
     for (const k of [KEY, KEY + '.bak']) try {
       const d = JSON.parse(localStorage.getItem(k)); if (!d || !d.sim) continue;
-      const s = newSim(); s.fromDict(d.sim); sim = s; decos = (d.decos || []).filter(o => WEB.decos.some(q => q.id === o.id)); log = Object.assign(freshLog(), d.log); Object.assign(set, d.set); return true;
+      const s = newSim(); s.fromDict(d.sim); sim = s; quests = newQuests(d.quest); decos = (d.decos || []).filter(o => WEB.decos.some(q => q.id === o.id)); log = Object.assign(freshLog(), d.log); Object.assign(set, d.set); return true;
     } catch (e) { /* 다음 후보 시도 */ }
     return false;
   }
@@ -40,6 +41,7 @@
   let toastT = 0;
   function toast(t, sec) { $('#toast').textContent = t; toastT = sec || 2.5; }
   function goal() {
+    const q = quests.active(); if (q && quests.canSow(sim) && q.completion_condition.all_of.some(c => c.type === 'item_planted')) return world.zone === 'cultivation' ? '밀밭을 눌러 씨앗을 심어 보세요' : '[지도] → 재배시설에서 씨앗 심기';
     const h = Tutorial.hint(data, sim); if (h) return h;
     const id = data.order.find(i => !data.buildings[i].optional && !sim.find(i)); if (!id) return '';
     if (sim.unlocked[id]) { const need = sim.buildCost(id) - sim.gold; return need > 0 ? `${data.bname(id)}까지 ${F(need)}G 남았어요` : `[건설] → ${data.bname(id)} 짓기`; }
@@ -66,7 +68,7 @@
     const h = bodyFn(); if (h !== lastBody || !pBody.innerHTML) pBody.innerHTML = lastBody = h;
     for (const a of acts) { const t = typeof a.text === 'function' ? a.text() : a.text; if (t !== a.h) a.el.innerHTML = a.h = t; const why = a.check ? a.check() : ''; a.el.disabled = !!why; a.el.title = why; if (a.cls === 'card') a.el.classList.toggle('can', !!a.check && !why); }
   }
-  const icon = k => data.items[k] && data.items[k].icon_path ? `<img src="assets/${k === 'gold' ? 'item_gold' : 'item_' + k}.png" alt="">` : `<span>${WEB.emoji[k] || '📦'}</span>`;
+  const icon = k => data.items[k] && data.items[k].icon_path ? `<img src="assets/${data.items[k].web_icon || 'item_' + k}.png" alt="">` : `<span>${WEB.emoji[k] || '📦'}</span>`;
   const items = d => Object.keys(d).length ? `<div class="stock">${Object.entries(d).map(([k, n]) => `<div class="item">${icon(k)}${data.iname(k)} ${F(n)}</div>`).join('')}</div>` : '<span class="sub">비어 있음</span>';
   function thumb(id, lv) {
     if (img[`${id}_lv0${lv}.png`]) return `<div class="thumb"><img src="assets/${id}_lv0${lv}.png" alt=""></div>`;
@@ -93,7 +95,9 @@
       if (sim.outCap(b)) h += `<p>만든 물건 ${sum(b.output)}/${sim.outCap(b)}</p>${items(b.output)}`;
       return h;
     }, [{ text: () => { const c = sim.upgradeCost(b); return c < 0 || b.level >= sim.maxLevel(b) ? '최대 레벨' : `업그레이드 Lv${b.level} → Lv${b.level + 1} (${F(c)}G)${!sim.upgradeCheck(b) && WEB.reserve(sim, c) ? `<br><small>${WEB.reserve(sim, c)}</small>` : ''}`; }, check: () => sim.upgradeCheck(b) || WEB.reserve(sim, sim.upgradeCost(b)),
-      go: () => { const e = sim.upgrade(b); if (e) return toast(e); sfx.up(); world.born[iid] = world.t - 1.3; mark(`${data.bname(id)} Lv${b.level}`, true); save(); hud(); refresh(); toast('업그레이드 완료!'); } }]);
+      go: () => { const e = sim.upgrade(b); if (e) return toast(e); sfx.up(); world.born[iid] = world.t - 1.3; mark(`${data.bname(id)} Lv${b.level}`, true); save(); hud(); refresh(); toast('업그레이드 완료!'); } },
+    ...(id === 'wheat_farm' ? [{ text: () => `밀 씨앗 심기 (보유 ${quests.s.bag.wheat_seed || 0}개)<br><small>다음 수확 때 밀 +1</small>`, check: () => quests.canSow(sim) ? '' : '씨앗이 없어요',
+      go: () => { if (!quests.sow(sim)) return; sfx.build(); mark('밀 씨앗 심기', true); toast('씨앗을 심었어요', 1.2); questTick(); save(); hud(); refresh(); } }] : [])]);
   }
   function doBuild(id) {
     const e = sim.build(id); if (e) { sfx.no(); return toast(e); }
@@ -115,7 +119,11 @@
     open('거래 · 창고', () => `<p>누적 판매액 <b>${F(WEB.salesGold(sim))}G</b></p><p>판매한 상품</p>${items(sim.totals('sold'))}<table><tr><th>시설</th><th>지금 재고</th></tr>${sim.buildings.map(b => { const s = Object.assign({}, b.input); for (const k in b.output) s[k] = (s[k] || 0) + b.output[k]; return `<tr><td>${data.bname(b.building_id)}</td><td>${Object.entries(s).map(([k, n]) => data.iname(k) + ' ' + n).join(', ') || '-'}</td></tr>`; }).join('')}</table>`);
   }
   function showMap() {
-    open('지도', () => '<p>어디로 가 볼까요?</p>', Object.keys(data.zones).map(z => ({ text: () => { const bs = sim.buildings.filter(b => b.zone_id === z), bad = bs.filter(b => ['NO_INPUT', 'OUTPUT_FULL', 'NO_GOLD'].includes(b.state)).length; return `${WEB.zoneName[z]}${z === world.zone ? ' (현재 위치)' : ''} · 시설 ${bs.length}곳${bad ? ` · 확인 필요 ${bad}곳` : ''}`; }, go: () => { close(); goZone(z); } })));
+    open('지도', () => '<p>어디로 가 볼까요?</p>', Object.values(data.zones).map(z => ({ cls: 'card zone', go: () => { close(); goZone(z.zone_id); },
+      text: () => {
+        const id = z.zone_id, bs = sim.buildings.filter(b => b.zone_id === id), bad = bs.filter(b => ['NO_INPUT', 'OUTPUT_FULL', 'NO_GOLD'].includes(b.state)).length, names = [...new Set(data.plots.filter(p => p.zone_id === id).map(p => data.bname(p.allowed_building_id)))];
+        return `<div class="thumb"><img src="assets/${z.background.path.split('/').pop().replace('.png', '.jpg')}" alt=""></div><div class="grow">${WEB.zoneName[id]}${id === world.zone ? ' <small>(현재 위치)</small>' : ''}<div class="sub">${names.join(' · ')}</div><div class="sub">지은 시설 ${bs.length}곳${bad ? ` · 확인 필요 ${bad}곳` : ''}</div></div>`;
+      } })));
   }
   function goZone(z) { if (world.zone === z) return; if (world.placing) endPlace(); world.zone = z; world.clamp(); toast('— ' + WEB.zoneName[z] + ' —', 1.5); }
 
@@ -140,6 +148,26 @@
   function showDecoItem(i) {
     const o = decos[i], d = WEB.decos.find(q => q.id === o.id);
     open(d.name, () => `<div class="head"><div class="thumb"><img src="assets/${d.id}.png" alt=""></div><p>마을을 예쁘게 해 주는 장식이에요.</p></div>`, [{ text: `치우기 (+${d.price}G)`, go: () => { const k = decos.indexOf(o); if (k >= 0) { decos.splice(k, 1); sim.gold += d.price; } save(); hud(); close(); } }]);
+  }
+
+  // ---- 퀘스트·가방
+  const rewardText = q => q.rewards.map(w => w.type === 'item' ? `${data.iname(w.item_id)} ${w.count}개` : `${data.residents.find(r => r.id === w.resident_id).name.ko} 영입`).join(', ');
+  let notice = '';   // 시작 직후 한 번 보여 줄 안내
+  function questTick() {
+    const ev = quests.update(sim), msg = []; if (notice) { msg.push(notice); notice = ''; } world.regular = quests.s.recruited;
+    for (const [k, n] of Object.entries(ev.rare)) {
+      const r = WEB.quest.rare.find(q => q.item_id === k); world.rare(sim.find(r.building_id), (data.items[k].web_icon || 'item_' + k) + '.png', `${data.iname(k)} 획득! +${n}`); mark(`${data.iname(k)} ${n}개 획득`);
+    }
+    for (const q of ev.quests) { msg.push(`${q.hidden ? '히든 ' : ''}퀘스트 완료: ${q.name_ko} (보상: ${rewardText(q)})`); mark('퀘스트 완료: ' + q.name_ko); }
+    if (msg.length) { toast(msg.join('\n'), 5); sfx.up(); save(); } else if (Object.keys(ev.rare).length) sfx.coin();
+  }
+  function showQuest() {
+    open('퀘스트 · 가방', () => {
+      const a = quests.active(), done = quests.defs.filter(q => quests.isDone(q)), who = quests.s.recruited.map(id => data.residents.find(r => r.id === id).name.ko);
+      return `${a ? `<div class="quest"><b>▶ ${a.name_ko}</b><p>${a.description_ko}</p><p class="sub">보상: ${rewardText(a)}</p></div>` : '<p>지금 있는 메인 퀘스트를 모두 끝냈어요!</p>'}
+        ${done.map(q => `<div class="quest done">✔ ${q.hidden ? '[히든] ' : ''}${q.name_ko} <span class="sub">${rewardText(q)}</span></div>`).join('')}
+        <p>가방</p>${items(quests.s.bag)}${who.length ? `<p>영입한 주민: ★ ${who.join(', ')}</p>` : ''}<p class="sub">밀과 밀가루는 자리가 나면 제분소와 빵집으로 저절로 옮겨져요.</p>`;
+    });
   }
 
   // ---- 설정·기록·복귀
@@ -194,7 +222,7 @@
     coinT -= dt; tick += dt; saveT += dt;
     if (tick >= .2) {
       tick = 0; if (world.checkPops(sim) && coinT <= 0) { sfx.coin(); coinT = .6; }
-      hud(); refresh(); const lv = sim.villageLevel(); if (lv > lastLv) { mark('마을 Lv ' + lv); toast(`마을이 Lv ${lv}로 자랐어요!`, 4); sfx.up(); } lastLv = lv;
+      questTick(); hud(); refresh(); const lv = sim.villageLevel(); if (lv > lastLv) { mark('마을 Lv ' + lv); toast(`마을이 Lv ${lv}로 자랐어요!`, 4); sfx.up(); } lastLv = lv;
     }
     tutorial(dt); if (saveT >= data.economy.autosave_interval_sec) { saveT = 0; save(); }
     world.draw(sim, decos, dt);
@@ -206,7 +234,7 @@
   $('#app').addEventListener('click', () => { if (running) log.taps++; }, true);
   $('#panel-x').onclick = close;
   $('#menu').onclick = e => { const b = e.target.closest('[data-menu]'); if (b) { sfx.tap(); ({ build: showBuild, trade: showTrade, deco: showDeco, map: showMap })[b.dataset.menu](); } };
-  $('#side').onclick = e => { const b = e.target.closest('[data-side]'); if (b) { sfx.tap(); (b.dataset.side === 'settings' ? showSettings : showRecord)(); } };
+  $('#side').onclick = e => { const b = e.target.closest('[data-side]'); if (b) { sfx.tap(); ({ settings: showSettings, quest: showQuest, record: showRecord })[b.dataset.side](); } };
   $('#test').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.speed) { set.speed = +b.dataset.speed; hud(); } else { mark('기분: ' + b.textContent + ' ' + b.dataset.mood); save(); toast('기분을 기록했어요', 1.2); } };
   function tapWorld(x, y) {
     if (world.placing) { const d = WEB.decos.find(q => q.id === world.placing.id); world.placing.x = Math.round(x / 32 - d.t[0] / 2); world.placing.y = Math.round(y / 32 - d.t[1] / 2); return; }
@@ -230,14 +258,18 @@
     sim.player_name = v.trim(); form.hidden = true; title.classList.add('load'); title.querySelector('.logo').hidden = true;
     const go = () => { sim.last_processed_utc = now(); mark('게임 시작'); enter(); }; play(Tutorial.lines(data, data.tutorial.prologue, sim.player_name), go, go);
   };
-  function fresh() { sim = newSim(); sim.newGame('', now()); decos = []; log = freshLog(); }
+  function fresh() { sim = newSim(); sim.newGame('', now()); quests = newQuests(); decos = []; log = freshLog(); }
   if (!load() || !sim.player_name) fresh();
 
   loading.querySelector('p').textContent = TIPS[Math.floor(Math.random() * TIPS.length)];
   let n = 0; const bad = [];
   Promise.all(GD_ASSETS.map(f => new Promise(res => { const i = new Image(), ok = () => { loading.querySelector('.bar div').style.width = ++n / GD_ASSETS.length * 100 + '%'; res(); }; i.onload = () => { img[f] = i; ok(); }; i.onerror = () => { bad.push(f); ok(); }; i.src = 'assets/' + f; }))).then(() => {
     if (bad.length) { loading.querySelector('p').textContent = '그림을 불러오지 못했어요: ' + bad.join(', '); return; }
-    world = new World($('#world'), img, data); world.onTap = tapWorld; loading.hidden = true; start.hidden = false; again.hidden = !sim.player_name; requestAnimationFrame(t => { prev = t; frame(t); });
+    world = new World($('#world'), img, data); world.onTap = tapWorld;
+    // 지도 배치가 바뀌어 길·부지와 겹치게 된 장식은 치우고 전액 돌려준다
+    const keep = []; for (const o of decos) if (world.decoOk(keep, o.id, o.x, o.y, o.zone)) keep.push(o); else sim.gold += WEB.decos.find(q => q.id === o.id).price;
+    if (keep.length < decos.length) notice = `새 지도와 겹치는 장식 ${decos.length - keep.length}개를 치우고 골드로 돌려드렸어요`; decos = keep;
+    loading.hidden = true; start.hidden = false; again.hidden = !sim.player_name; requestAnimationFrame(t => { prev = t; frame(t); });
   });
-  window.GAME = { get sim() { return sim; }, get world() { return world; }, get decos() { return decos; }, get log() { return log; } };   // 검사용
+  window.GAME = { get sim() { return sim; }, get quests() { return quests; }, get world() { return world; }, get decos() { return decos; }, get log() { return log; } };   // 검사용
 })();

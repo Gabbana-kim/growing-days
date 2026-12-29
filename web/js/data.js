@@ -2081,5 +2081,178 @@ var GD_DATA = {
     }
   ]
 }
+,
+"quest": {
+  "schema_version": 1,
+  "data_version": "0.1.0",
+  "notes_ko": [
+    "메인 퀘스트는 선행 퀘스트 완료 순서대로 진행하며 히든 퀘스트는 달성 전까지 목록에서 숨긴다. 모든 퀘스트는 1회만 달성할 수 있다.",
+    "보상은 조건을 달성한 퀘스트에 대해 1회만 지급한다. 아이템 보상은 실제 생산·수확량과 별개이다.",
+    "wheat_seed, golden_wheat, premium_flour는 items.json에 신규 등록이 필요한 아이템 ID이다.",
+    "item_planted, item_harvested 및 recruit_resident는 런타임 연동이 필요한 신규 이벤트/보상 유형이다.",
+    "황금 밀 및 우수한 밀가루의 발생 확률은 생산·수확 로직에서 별도로 정의한다. 현재 확률 미정.",
+    "황보리와 곰두리의 기존 시설 가동 시 등장 조건은 주민 영입 퀘스트 보상과 연동할 때 변경해야 한다."
+  ],
+  "quests": [
+    {
+      "quest_id": "quest_001",
+      "name_ko": "밀밭 설치",
+      "description_ko": "밀밭 설치하기",
+      "category": "main",
+      "hidden": false,
+      "repeatable": false,
+      "prerequisite_quest_ids": [],
+      "completion_condition": {
+        "all_of": [
+          {
+            "type": "building_constructed",
+            "building_id": "wheat_farm",
+            "count": 1
+          }
+        ]
+      },
+      "rewards": [
+        {
+          "type": "item",
+          "item_id": "wheat_seed",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "quest_id": "quest_002",
+      "name_ko": "밀 심기",
+      "description_ko": "설치한 밀밭에 밀 씨앗 심기",
+      "category": "main",
+      "hidden": false,
+      "repeatable": false,
+      "prerequisite_quest_ids": [
+        "quest_001"
+      ],
+      "completion_condition": {
+        "all_of": [
+          {
+            "type": "item_planted",
+            "building_id": "wheat_farm",
+            "item_id": "wheat_seed",
+            "count": 1
+          }
+        ]
+      },
+      "rewards": [
+        {
+          "type": "item",
+          "item_id": "wheat_seed",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "quest_id": "quest_003",
+      "name_ko": "밀 수확하기",
+      "description_ko": "다 자란 밀 수확하기",
+      "category": "main",
+      "hidden": false,
+      "repeatable": false,
+      "prerequisite_quest_ids": [
+        "quest_002"
+      ],
+      "completion_condition": {
+        "all_of": [
+          {
+            "type": "item_harvested",
+            "building_id": "wheat_farm",
+            "item_id": "wheat",
+            "count": 1
+          }
+        ]
+      },
+      "rewards": [
+        {
+          "type": "item",
+          "item_id": "wheat",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "quest_id": "quest_004",
+      "name_ko": "제분소 설치하기",
+      "description_ko": "제분소 건설",
+      "category": "main",
+      "hidden": false,
+      "repeatable": false,
+      "prerequisite_quest_ids": [
+        "quest_003"
+      ],
+      "completion_condition": {
+        "all_of": [
+          {
+            "type": "building_constructed",
+            "building_id": "flour_mill",
+            "count": 1
+          }
+        ]
+      },
+      "rewards": [
+        {
+          "type": "item",
+          "item_id": "flour",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "quest_id": "quest_hidden_001",
+      "name_ko": "황금 밀 수확하기",
+      "description_ko": "밀 수확 중 일정 확률로 등장하는 황금 밀 수확하기",
+      "category": "hidden",
+      "hidden": true,
+      "repeatable": false,
+      "prerequisite_quest_ids": [],
+      "completion_condition": {
+        "all_of": [
+          {
+            "type": "item_harvested",
+            "building_id": "wheat_farm",
+            "item_id": "golden_wheat",
+            "count": 1
+          }
+        ]
+      },
+      "rewards": [
+        {
+          "type": "recruit_resident",
+          "resident_id": "npc_farmer"
+        }
+      ]
+    },
+    {
+      "quest_id": "quest_hidden_002",
+      "name_ko": "우수한 밀가루 생산하기",
+      "description_ko": "제분소에서 우수한 밀가루 생산하기",
+      "category": "hidden",
+      "hidden": true,
+      "repeatable": false,
+      "prerequisite_quest_ids": [],
+      "completion_condition": {
+        "all_of": [
+          {
+            "type": "item_produced",
+            "building_id": "flour_mill",
+            "item_id": "premium_flour",
+            "count": 1
+          }
+        ]
+      },
+      "rewards": [
+        {
+          "type": "recruit_resident",
+          "resident_id": "npc_miller"
+        }
+      ]
+    }
+  ]
+}
 
 };

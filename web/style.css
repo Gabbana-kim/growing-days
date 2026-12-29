@@ -18,6 +18,9 @@ button:focus-visible,input:focus-visible{outline:.3rem solid #ffd75e;outline-off
 #hint{background:rgba(59,36,20,.85);border:.2rem solid #e9b65a;border-radius:1.4rem;color:#ffe9a8;padding:.6rem 1.6rem;text-align:center;max-width:58rem}
 #hint:empty{display:none}
 #side{position:absolute;right:1rem;top:17rem;display:grid;gap:1rem}
+#side span{display:grid;place-items:center;width:6.4rem;height:6.4rem;font-size:3.6rem;background:rgba(59,36,20,.8);border-radius:1.4rem}
+.quest{background:#f1dcb0;border-radius:1.2rem;padding:.8rem 1.4rem;margin-bottom:.6rem}.quest.done{background:#dfe7b0}
+#toast{white-space:pre-line}
 #side img{width:6.4rem;height:6.4rem;object-fit:contain;display:block}
 #toast{margin-top:auto;color:#fff3d6;background:rgba(59,36,20,.88);border-radius:1.2rem;padding:.7rem 1.8rem;text-align:center}
 #toast:empty{visibility:hidden}
@@ -54,6 +57,7 @@ button:focus-visible,input:focus-visible{outline:.3rem solid #ffd75e;outline-off
 .actions>button.card:disabled{background:#e4d3b1;color:#6d5539}
 .actions>button.card.can{background:#dfe7b0;box-shadow:inset 0 0 0 .3rem #8ba84d}
 .card .thumb{width:9rem;height:7.6rem;font-size:4.4rem;background:none}.card .thumb img{max-width:9rem;max-height:7.6rem}
+.actions>button.card.zone{background:#f1dcb0}.card.zone .thumb,.card.zone .thumb img{width:17rem;height:9.6rem;max-width:none;max-height:none;border-radius:1rem;object-fit:cover}
 .card .grow{flex:1}.card .price{white-space:nowrap}
 .actions.grid>button.card{flex-direction:column;text-align:center;gap:.2rem;font-size:1.9rem}
 table{width:100%;border-collapse:collapse;font-size:1.9rem}td,th{text-align:left;padding:.4rem;border-bottom:.1rem solid #dcc08d}

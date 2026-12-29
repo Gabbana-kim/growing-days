@@ -40,4 +40,23 @@ s = newSim(); ck('튜토리얼 시작', Tutorial.readyStep(data, s).id === 'toda
 // 알려진 문제 재현: 시작하자마자 빵집만 Lv3 으로 올리면 하루가 지나도 제분소를 못 짓는다 (웹판은 WEB.reserve 로 막음)
 s = newSim(); b = s.find('bakery'); s.upgrade(b); s.upgrade(b); for (let i = 0; i < 1440; i++) { s.advance(60000); s.build('wheat_farm'); s.build('flour_mill'); }
 ck('원본 규칙의 진행 불가 함정 재현', b.level === 3 && !s.find('flour_mill') && s.gold < 300, s.gold); console.log('    하루 뒤 골드', s.gold);
+// 퀘스트 (web/js/quest.js)
+const Quests = require('../../web/js/quest.js'), { raw } = require('./load.js');
+const Q = (p, sm, saved) => new Quests(raw.quest.quests, { rare: [{ building_id: 'wheat_farm', from: 'wheat', item_id: 'golden_wheat', chance: p }, { building_id: 'flour_mill', from: 'flour', item_id: 'premium_flour', chance: p }], deliver: { wheat: 'flour_mill', flour: 'bakery' } }, () => .5).load(saved, sm);
+s = newSim(); let q = Q(0, s); q.update(s); ck('퀘스트: 시작은 밀밭 설치', q.active().quest_id === 'quest_001' && !q.s.done.length); ck('씨앗 없으면 못 심음', !q.sow(s));
+force(s, 'wheat_farm'); q.update(s); ck('밀밭 → 씨앗 1', q.active().quest_id === 'quest_002' && q.s.bag.wheat_seed === 1); s.advance(10000); q.update(s); ck('심기 전에는 수확해도 대기', q.active().quest_id === 'quest_002');
+ck('심기', q.sow(s) && !q.s.bag.wheat_seed); q.update(s); ck('심기·수확 → 씨앗 10, 밀 10', q.active().quest_id === 'quest_004' && q.s.bag.wheat_seed === 10 && q.s.bag.wheat === 10, q.s); s.advance(10000); q.update(s); ck('심은 씨앗: 다음 수확 밀 +1', q.s.bag.wheat === 11 && q.s.sown === 0, q.s);
+m = force(s, 'flour_mill'); q.update(s); q.update(s); ck('제분소 → 메인 완료, 보상 1회', !q.active() && q.s.done.length === 4 && !s.findNegative()); ck('운송은 용량 안에서만', Object.values(m.input).reduce((x, y) => x + y, 0) <= s.inCap(m) && Object.values(s.find('bakery').input).reduce((x, y) => x + y, 0) <= 30); ck('확률 0: 희귀 없음', !q.s.recruited.length);
+q = Q(1, s); q.update(s); ck('옛 저장: 지난 생산은 추첨 제외', !q.s.bag.golden_wheat && q.s.done.includes('quest_001')); s.advance(60000); q.update(s); ck('황금 밀·우수한 밀가루 → 영입', q.s.bag.golden_wheat > 0 && q.s.recruited.join() === 'npc_farmer,npc_miller', q.s);
+const n0 = q.s.done.length, q2 = Q(1, s, JSON.parse(JSON.stringify(q.toDict()))); q2.update(s); ck('퀘스트 저장 복구: 보상 중복 없음', q2.s.done.length === n0 && q2.s.bag.golden_wheat === q.s.bag.golden_wheat);
+// 웹판 구역 3곳 배치 (web/js/config.js)
+const box = {}; require('vm').runInNewContext(require('fs').readFileSync(require('path').join(__dirname, '../../web/js/config.js'), 'utf8') + ';this.W=WEB', box); const W = box.W;
+const wd = new GD.GameData(W.patch(JSON.parse(JSON.stringify(raw)))), inZone = z => wd.plots.filter(p => p.zone_id === z).map(p => p.allowed_building_id).sort().join();
+ck('마을 시설', inZone('village') === 'bakery,cafe,flower_shop,general_store,house,house', inZone('village')); ck('생산시설', inZone('production') === 'coffee_roastery,flour_mill,warehouse', inZone('production')); ck('재배시설', inZone('cultivation') === 'coffee_farm,flower_farm,ranch,wheat_farm', inZone('cultivation'));
+ck('구역마다 다른 배경', new Set(Object.values(wd.zones).map(z => z.background.path)).size === 3);
+const hits = (p, q) => p[0] < q[0] + q[2] && p[0] + p[2] > q[0] && p[1] < q[1] + q[3] && p[1] + p[3] > q[1], rc = p => [...p.tile_origin, ...p.footprint_tiles];
+const clash = wd.plots.filter(p => rc(p)[0] + rc(p)[2] > 52 || rc(p)[1] + rc(p)[3] > 29 || wd.plots.some(o => o !== p && o.zone_id === p.zone_id && hits(rc(p), rc(o))) || wd.terrain[p.zone_id].roads.some(o => hits(rc(p), o)));
+ck('부지가 서로·길과 겹치지 않음', !clash.length, clash.map(p => p.plot_id));
+s = chain(); force(s, 'flower_farm'); force(s, 'flower_shop'); s.advance(7000); const sv = JSON.parse(JSON.stringify(s.toDict())), ws = new VillageSim(wd); ws.fromDict(sv);
+ck('옛 저장: 새 구역으로 이동', ws.find('wheat_farm').zone_id === 'cultivation' && ws.find('flour_mill').zone_id === 'production' && ws.find('flower_shop').zone_id === 'village', ws.buildings.map(x => x.zone_id)); ck('옛 저장: 골드·시설 그대로', ws.gold === s.gold && ws.buildings.length === s.buildings.length);
 console.log(`=== 통과 ${pass} / 실패 ${fail} ===`); process.exit(fail ? 1 : 0);
